@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "mode": "SINGLE_SOURCE_RAW_SUPPLEMENT",
+  "network": "testnet2",
+  "blockHeight": 9718271,
+  "sourceOrigin": "https://api-2.testnet2.xpxsirius.io",
+  "notes": "All 9 full outer AggregateComplete roots referenced by the 4-page block 9718271 capture. Single-source api-2 only because api-1.testnet2.xpxsirius.io is currently halted at height 9609284.",
+  "entries": [
+    {
+      "path": "/transactions/confirmed/174AED5D8AF9C6F70F56F463FCC196F239B571CA90E7FE1AF6BE3F73D4B9811B",
+      "file": "api-2/174AED5D8AF9C6F70F56F463FCC196F239B571CA90E7FE1AF6BE3F73D4B9811B.json",
+      "sha256": "8c090a0b197841122c29d2217baeb7ad93722dbc36989850dfa5862e5dfae2b7",
+      "bytes": 1610,
+      "innerTransactions": 2
+    },
+    {
+      "path": "/transactions/confirmed/204EF19A925BEC561805172B2F549FE239ED1A44944FE1A50E9DDFA1C63A181A",
+      "file": "api-2/204EF19A925BEC561805172B2F549FE239ED1A44944FE1A50E9DDFA1C63A181A.json",
+      "sha256": "a8b3453cd595aa565337a8d92570d453ab207cc5a70d505363ccc9c3b0175f40",
+      "bytes": 2192,
+      "innerTransactions": 3
+    },
+    {
+      "path": "/transactions/confirmed/280E635764DB47684E2BA131EC7B740585DA43E778C17ECF3D99FECA8CAC3D77",
+      "file": "api-2/280E635764DB47684E2BA131EC7B740585DA43E778C17ECF3D99FECA8CAC3D77.json",
+      "sha256": "010f7b5f32ebadfa172942b69e2dde41c6997b9c920b0ec3da246c13ee8f1275",
+      "bytes": 1607,
+      "innerTransactions": 2
+    },
+    {
+      "path": "/transactions/confirmed/694004052E6886534D961E1EABA3A7C5349E13FCC60855A66014F5802E9EBE11",
+      "file": "api-2/694004052E6886534D961E1EABA3A7C5349E13FCC60855A66014F5802E9EBE11.json",
+      "sha256": "42faf24820f0b16d8fdea190da3c969e412ef5d15dffd07455c22ac11d07a9dc",
+      "bytes": 1607,
+      "innerTransactions": 2
+    },
+    {
+      "path": "/transactions/confirmed/7CD79B3B9D285723669AA9E0766CC5FEA6A79EAD3DE9DCB114D8D07CF36A918B",
+      "file": "api-2/7CD79B3B9D285723669AA9E0766CC5FEA6A79EAD3DE9DCB114D8D07CF36A918B.json",
+      "sha256": "5709b6781983363227050ed0b63ff174a2f30deec5e84d100ddedcfd3d1fec12",
+      "bytes": 2193,
+      "innerTransactions": 3
+    },
+    {
+      "path": "/transactions/confirmed/9732AA86B57A9EB4D74C0CBB98F3808498C3FAC093DFF8B0F228BFD1DFF64392",
+      "file": "api-2/9732AA86B57A9EB4D74C0CBB98F3808498C3FAC093DFF8B0F228BFD1DFF64392.json",
+      "sha256": "c668965c4ab7218836ea52910be1bb7f6759990edc7cc624eb8733943f57492d",
+      "bytes": 1610,
+      "innerTransactions": 2
+    },
+    {
+      "path": "/transactions/confirmed/9EDD8918E3B58BF03C9EB6C7D7F4E6FF20F2FFBB5ECE0085F18AB7A096C40231",
+      "file": "api-2/9EDD8918E3B58BF03C9EB6C7D7F4E6FF20F2FFBB5ECE0085F18AB7A096C40231.json",
+      "sha256": "f7a07717a867b87f3b5678e804a1e9bb6cf6b0cceea1716c93c5d23e7f51ec2f",
+      "bytes": 1610,
+      "innerTransactions": 2
+    },
+    {
+      "path": "/transactions/confirmed/B7BE943E72810DCC44E8BAA53ABE44D39B1D2F4FF3B2B4ABFD9C619DD3D3B4D4",
+      "file": "api-2/B7BE943E72810DCC44E8BAA53ABE44D39B1D2F4FF3B2B4ABFD9C619DD3D3B4D4.json",
+      "sha256": "50650267c255945eed9e54a9e3b4ddfa7a9d6684200e971dbe0e153bf58415a8",
+      "bytes": 1608,
+      "innerTransactions": 2
+    },
+    {
+      "path": "/transactions/confirmed/E88B91DA4A00B7932A490FD7BA900EA2C3782DB8F195023B931E21D7DD501DAF",
+      "file": "api-2/E88B91DA4A00B7932A490FD7BA900EA2C3782DB8F195023B931E21D7DD501DAF.json",
+      "sha256": "74b2fcdef461f8e93393160912f22f57520cc2ff2f3dd4b58a70ff9c3a121d7d",
+      "bytes": 2355,
+      "innerTransactions": 3
+    }
+  ]
+}

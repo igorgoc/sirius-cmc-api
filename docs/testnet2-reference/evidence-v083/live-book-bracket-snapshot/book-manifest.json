@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "mode": "OFFLINE_BOOK_BRACKET",
+  "network": "testnet2",
+  "sources": [
+    {
+      "origin": "https://api-1.testnet2.xpxsirius.io",
+      "genesis": {
+        "file": "api-1/genesis.json",
+        "sha256": "2207d37a6a3df655adf68730514bd2dea49b210cc55b891a527a2adf9715e1b7"
+      },
+      "assets": {
+        "XPX": {
+          "file": "api-1/mosaic-xpx.json",
+          "sha256": "93c1f7e6cdc2da5014294ad07dd64fb0854d6ab6c8fb9163e63f9a93e3becce4"
+        },
+        "USDT": {
+          "file": "api-1/mosaic-usdt.json",
+          "sha256": "e9568651367f49b5bc6b590a14515c63fb41e81180c600070034d66e9bf41dc2"
+        },
+        "BNB": {
+          "file": "api-1/mosaic-bnb.json",
+          "sha256": "30a82c0a080cdd44571ededc2ecabbb8f5f91a386d43bed7e4f749608a8e6ef2"
+        }
+      },
+      "before": {
+        "atMs": 1798563539164,
+        "header": {
+          "file": "api-1/before-header.json",
+          "sha256": "f08d2ce75139c7065aac0fd3c9a37e7af2497b8227099c1f8adfdae32daf15ef"
+        },
+        "height": {
+          "file": "api-1/before-height.json",
+          "sha256": "1cc192717a567cd4b95e1cd0b8e28c7ce157997d1cd4ff1f8fead051a6008c2e"
+        },
+        "nodeInfo": {
+          "file": "api-1/before-node.json",
+          "sha256": "a085eeabfd9bfad205486442cc3e1e54d385ae359042d4e460236e4133fabb08"
+        }
+      },
+      "books": {
+        "USDT": {
+          "sell": {
+            "atMs": 1798563540985,
+            "file": "api-1/usdt-sell.json",
+            "sha256": "978923bc27d728307ca1eba167fb4d4ce6751d631f9d740411c7f1c48eaff20b"
+          },
+          "buy": {
+            "atMs": 1798563541582,
+            "file": "api-1/usdt-buy.json",
+            "sha256": "a3ce2cc4d0d9272679c9c52267b4a4cb8b82a7811931535f108664b2ab5ee2e3"
+          }
+        },
+        "BNB": {
+          "sell": {
+            "atMs": 1798563542165,
+            "file": "api-1/bnb-sell.json",
+            "sha256": "d0d760cc4be3521f5a9130fcbf5191103180c59f1299f6fda4a7c44b9edec049"
+          },
+          "buy": {
+            "atMs": 1798563542736,
+            "file": "api-1/bnb-buy.json",
+            "sha256": "2c5479c0d60c1f1fb6c4eacb3e2c8d4d6b8ae558f34d6d250d7902b52c40c3bd"
+          }
+        }
+      },
+      "after": {
+        "atMs": 1798563545142,
+        "header": {
+          "file": "api-1/after-header.json",
+          "sha256": "f08d2ce75139c7065aac0fd3c9a37e7af2497b8227099c1f8adfdae32daf15ef"
+        },
+        "height": {
+          "file": "api-1/after-height.json",
+          "sha256": "1cc192717a567cd4b95e1cd0b8e28c7ce157997d1cd4ff1f8fead051a6008c2e"
+        },
+        "nodeInfo": {
+          "file": "api-1/after-node.json",
+          "sha256": "a085eeabfd9bfad205486442cc3e1e54d385ae359042d4e460236e4133fabb08"
+        }
+      }
+    },
+    {
+      "origin": "https://api-2.testnet2.xpxsirius.io",
+      "genesis": {
+        "file": "api-2/genesis.json",
+        "sha256": "2207d37a6a3df655adf68730514bd2dea49b210cc55b891a527a2adf9715e1b7"
+      },
+      "assets": {
+        "XPX": {
+          "file": "api-2/mosaic-xpx.json",
+          "sha256": "93c1f7e6cdc2da5014294ad07dd64fb0854d6ab6c8fb9163e63f9a93e3becce4"
+        },
+        "USDT": {
+          "file": "api-2/mosaic-usdt.json",
+          "sha256": "acfba4193323b510d5dddb293f6f9944d71472e892bcd3051a5601cf8295f528"
+        },
+        "BNB": {
+          "file": "api-2/mosaic-bnb.json",
+          "sha256": "326a48e5f9d0045ecd56d8ce1a5f778befa9800a5fb53c88c42f9508140c16df"
+        }
+      },
+      "before": {
+        "atMs": 1798563539134,
+        "header": {
+          "file": "api-2/before-header.json",
+          "sha256": "bcfefddde77ba8cde21016f777ae179dff4aa5881645351aa406aa9cb127e606"
+        },
+        "height": {
+          "file": "api-2/before-height.json",
+          "sha256": "e0611f5a8b3a23506f582521a8174fad0d9b2671fcac7489841773e6d169270a"
+        },
+        "nodeInfo": {
+          "file": "api-2/before-node.json",
+          "sha256": "4f3d50b5b1c7c45b7ce654268489dd7eda5063c8ba80f7832eaf01f7ae83a88f"
+        }
+      },
+      "books": {
+        "USDT": {
+          "sell": {
+            "atMs": 1798563541001,
+            "file": "api-2/usdt-sell.json",
+            "sha256": "c32a817c00b46288d480dacdaaf5dffd66bb5f52bd94b58259f5efc33dc04aa0"
+          },
+          "buy": {
+            "atMs": 1798563541581,
+            "file": "api-2/usdt-buy.json",
+            "sha256": "d933fe2e8abfdb4cdfc6059a83d4b745d5e3bad79f889407cb16c0e717e3f135"
+          }
+        },
+        "BNB": {
+          "sell": {
+            "atMs": 1798563542164,
+            "file": "api-2/bnb-sell.json",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "buy": {
+            "atMs": 1798563542738,
+            "file": "api-2/bnb-buy.json",
+            "sha256": "ab71c895321752bc851dfcd82af7c38b2dacc449e6e58f78af644fc14d209ac3"
+          }
+        }
+      },
+      "after": {
+        "atMs": 1798563545138,
+        "header": {
+          "file": "api-2/after-header.json",
+          "sha256": "bcfefddde77ba8cde21016f777ae179dff4aa5881645351aa406aa9cb127e606"
+        },
+        "height": {
+          "file": "api-2/after-height.json",
+          "sha256": "e0611f5a8b3a23506f582521a8174fad0d9b2671fcac7489841773e6d169270a"
+        },
+        "nodeInfo": {
+          "file": "api-2/after-node.json",
+          "sha256": "4f3d50b5b1c7c45b7ce654268489dd7eda5063c8ba80f7832eaf01f7ae83a88f"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "mode": "OFFLINE_CAPTURE_CHUNK",
+  "network": "testnet2",
+  "startHeight": 9609160,
+  "endHeight": 9609168,
+  "anchorParentHash": "F8C7B6911DEC345D37E82D96E27FD59D54A514E3FBACD2A61C9C63C56F689D7D",
+  "pageSize": 100,
+  "sources": [
+    {
+      "origin": "https://api-1.testnet2.xpxsirius.io",
+      "entries": [
+        {
+          "path": "/node/info",
+          "file": "api-1/node-info.json",
+          "sha256": "a085eeabfd9bfad205486442cc3e1e54d385ae359042d4e460236e4133fabb08"
+        },
+        {
+          "path": "/chain/height",
+          "file": "api-1/chain-height.json",
+          "sha256": "1cc192717a567cd4b95e1cd0b8e28c7ce157997d1cd4ff1f8fead051a6008c2e"
+        },
+        {
+          "path": "/block/1",
+          "file": "api-1/block-1.json",
+          "sha256": "2207d37a6a3df655adf68730514bd2dea49b210cc55b891a527a2adf9715e1b7"
+        },
+        {
+          "path": "/block/9609284",
+          "file": "api-1/block-tip-9609284.json",
+          "sha256": "f08d2ce75139c7065aac0fd3c9a37e7af2497b8227099c1f8adfdae32daf15ef"
+        },
+        {
+          "path": "/mosaic/13BFC518E40549D7",
+          "file": "api-1/mosaic-13BFC518E40549D7.json",
+          "sha256": "93c1f7e6cdc2da5014294ad07dd64fb0854d6ab6c8fb9163e63f9a93e3becce4"
+        },
+        {
+          "path": "/mosaic/4430AEFEF7E15D0C",
+          "file": "api-1/mosaic-4430AEFEF7E15D0C.json",
+          "sha256": "e9568651367f49b5bc6b590a14515c63fb41e81180c600070034d66e9bf41dc2"
+        },
+        {
+          "path": "/mosaic/3CC1D3CE7447B6F9",
+          "file": "api-1/mosaic-3CC1D3CE7447B6F9.json",
+          "sha256": "30a82c0a080cdd44571ededc2ecabbb8f5f91a386d43bed7e4f749608a8e6ef2"
+        },
+        {
+          "path": "/block/9609160",
+          "file": "api-1/block-9609160.json",
+          "sha256": "042a2c2a436039b758bf43f99b8dc399f9cf88827b43ec8856157d75c672ab46"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609160&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609160-p1.json",
+          "sha256": "757aa40e826615683179c728af24ff186a6ca3890cce667d31b745889e2cd152"
+        },
+        {
+          "path": "/block/9609161",
+          "file": "api-1/block-9609161.json",
+          "sha256": "fd2a1f0e34eb74685eb29bd6a6c26a8a5ecfd5245b0bb2fcef4e702ed8f879bc"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609161&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609161-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609162",
+          "file": "api-1/block-9609162.json",
+          "sha256": "2153ab711c524de0e22a443317251e388247364608f00fdb2edc34c52dc32e84"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609162&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609162-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609163",
+          "file": "api-1/block-9609163.json",
+          "sha256": "81d29e616ae82f27655f951101482e95a88a6a648cca8b70b83e910a0848f726"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609163&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609163-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609164",
+          "file": "api-1/block-9609164.json",
+          "sha256": "741163dbf92b6c1e7c91d45252c63d10a76e252a3865b0559ce83966a1cbb4d2"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609164&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609164-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609165",
+          "file": "api-1/block-9609165.json",
+          "sha256": "d3b75d69db4363226752d18d90570491811fde12ffe2c121483f9c01424f2d88"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609165&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609165-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609166",
+          "file": "api-1/block-9609166.json",
+          "sha256": "51013b5a0e8b4e783d6250b20322f9d95727044cd445c188bfeb4ce9e6a1104d"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609166&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609166-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609167",
+          "file": "api-1/block-9609167.json",
+          "sha256": "abc9688b0e1bc0f5227f24ade0138b9e781700daf68014b42bd6a325f424a4d6"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609167&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609167-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609168",
+          "file": "api-1/block-9609168.json",
+          "sha256": "d4a9c0862f1b22a2b9a136a083ed4c42e9dc1df9d66bacd2d460d309e72507c2"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609168&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-1/txs-9609168-p1.json",
+          "sha256": "7c4f2b4e7f566d0d681c6bcfaf4ad059a34d0128437121cfb692c8122233b16e"
+        }
+      ]
+    },
+    {
+      "origin": "https://api-2.testnet2.xpxsirius.io",
+      "entries": [
+        {
+          "path": "/node/info",
+          "file": "api-2/node-info.json",
+          "sha256": "4f3d50b5b1c7c45b7ce654268489dd7eda5063c8ba80f7832eaf01f7ae83a88f"
+        },
+        {
+          "path": "/chain/height",
+          "file": "api-2/chain-height.json",
+          "sha256": "671eb9bd134cd18ba59cf3403febf00bf22c561bda0601909caba002a3e2812b"
+        },
+        {
+          "path": "/block/1",
+          "file": "api-2/block-1.json",
+          "sha256": "2207d37a6a3df655adf68730514bd2dea49b210cc55b891a527a2adf9715e1b7"
+        },
+        {
+          "path": "/block/9745965",
+          "file": "api-2/block-tip-9745965.json",
+          "sha256": "a4b87954b87eb816efa915e788439098d7b16e30069fde301bddf02efb27351a"
+        },
+        {
+          "path": "/mosaic/13BFC518E40549D7",
+          "file": "api-2/mosaic-13BFC518E40549D7.json",
+          "sha256": "93c1f7e6cdc2da5014294ad07dd64fb0854d6ab6c8fb9163e63f9a93e3becce4"
+        },
+        {
+          "path": "/mosaic/4430AEFEF7E15D0C",
+          "file": "api-2/mosaic-4430AEFEF7E15D0C.json",
+          "sha256": "acfba4193323b510d5dddb293f6f9944d71472e892bcd3051a5601cf8295f528"
+        },
+        {
+          "path": "/mosaic/3CC1D3CE7447B6F9",
+          "file": "api-2/mosaic-3CC1D3CE7447B6F9.json",
+          "sha256": "326a48e5f9d0045ecd56d8ce1a5f778befa9800a5fb53c88c42f9508140c16df"
+        },
+        {
+          "path": "/block/9609160",
+          "file": "api-2/block-9609160.json",
+          "sha256": "042a2c2a436039b758bf43f99b8dc399f9cf88827b43ec8856157d75c672ab46"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609160&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609160-p1.json",
+          "sha256": "3f0e7ad6f7b4407abe5022e58246bf0d67a2bf7513ae66705c771edde88e5c51"
+        },
+        {
+          "path": "/block/9609161",
+          "file": "api-2/block-9609161.json",
+          "sha256": "fd2a1f0e34eb74685eb29bd6a6c26a8a5ecfd5245b0bb2fcef4e702ed8f879bc"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609161&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609161-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609162",
+          "file": "api-2/block-9609162.json",
+          "sha256": "2153ab711c524de0e22a443317251e388247364608f00fdb2edc34c52dc32e84"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609162&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609162-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609163",
+          "file": "api-2/block-9609163.json",
+          "sha256": "81d29e616ae82f27655f951101482e95a88a6a648cca8b70b83e910a0848f726"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609163&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609163-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609164",
+          "file": "api-2/block-9609164.json",
+          "sha256": "741163dbf92b6c1e7c91d45252c63d10a76e252a3865b0559ce83966a1cbb4d2"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609164&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609164-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609165",
+          "file": "api-2/block-9609165.json",
+          "sha256": "d3b75d69db4363226752d18d90570491811fde12ffe2c121483f9c01424f2d88"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609165&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609165-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609166",
+          "file": "api-2/block-9609166.json",
+          "sha256": "51013b5a0e8b4e783d6250b20322f9d95727044cd445c188bfeb4ce9e6a1104d"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609166&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609166-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609167",
+          "file": "api-2/block-9609167.json",
+          "sha256": "abc9688b0e1bc0f5227f24ade0138b9e781700daf68014b42bd6a325f424a4d6"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609167&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609167-p1.json",
+          "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385"
+        },
+        {
+          "path": "/block/9609168",
+          "file": "api-2/block-9609168.json",
+          "sha256": "d4a9c0862f1b22a2b9a136a083ed4c42e9dc1df9d66bacd2d460d309e72507c2"
+        },
+        {
+          "path": "/transactions/confirmed?height=9609168&embedded=true&pageSize=100&pageNumber=1&order=asc",
+          "file": "api-2/txs-9609168-p1.json",
+          "sha256": "a97e3a96fcf3be016513b3d60b42fa10de2e5916a4fba24753afb5bbc4b8e04a"
+        }
+      ]
+    }
+  ]
+}

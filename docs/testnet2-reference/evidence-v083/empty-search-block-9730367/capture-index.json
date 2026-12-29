@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "SINGLE_SOURCE_RAW_SUPPLEMENT",
+  "network": "testnet2",
+  "blockHeight": 9730367,
+  "sourceOrigin": "https://api-2.testnet2.xpxsirius.io",
+  "notes": "Authentic empty confirmed-transaction search page matching existing empty block 9730367 header.",
+  "entries": [
+    {
+      "path": "/transactions/confirmed?height=9730367&embedded=true&pageSize=100&pageNumber=1&order=asc",
+      "file": "api-2/block_9730367_confirmed_empty_page1.json",
+      "sha256": "4d72fec386ce0c59c8ce9303fc4a185304e5fe0e291a81273d4dc8e6dd470385",
+      "bytes": 88,
+      "totalEntries": 0
+    }
+  ]
+}
