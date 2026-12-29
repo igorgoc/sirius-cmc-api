@@ -1,0 +1,99 @@
+MINIMUM STAGED DEPLOYMENT AND ROLLBACK - v0.8.4
+Preparation only; no live deployment authorized by this handoff.
+
+A. OFFLINE REVIEW
+- Run both suites and CI on exact release. Review all new code and
+  compare pinned collector revision, lockfile/dependencies unchanged.
+- Complete requested 24h authentic sequence with approved archive
+  access, fresh corroborated book snapshots and source identity/index
+  synchronization; measure public-node load and carry out reconciliation.
+- Establish a reliable distinction between Sirius-wide native offers
+  and trades attributable to Sirius DEX itself. Resolve BNB/USDT two-hop
+  accounting and wrapped asset mapping before CMC submission.
+- Review draft-to-approved snapshot adapter separately: no diagnostic
+  draft or simulated data can become production merely by relabeling.
+- Establish independent non-wallet publication key custody and approval
+  manifest, sequence tracking, durable signed-artifact persistence.
+
+B. ISOLATED CLOUD RUNTIME ACCEPTANCE (SEPARATE AUTHORIZATION REQUIRED)
+- Use separate Cloudflare project, never the wallet/DEX/Watchtower.
+- Reader example uses SQLite Durable Object class MarketCache and
+  public GET-only Worker. Ingress example binds same named DO in reader
+  project; separate private HTTPS route, never exposed on reader.
+- Keep both examples disabled initially. With a reviewed pinned Wrangler
+  version, test locally in its actual runtime, then separate isolated
+  rehearsal environment using ephemeral TESTNET2 synthetic data.
+  Confirm cross-worker bindings, transaction behavior, storage limits,
+  startup, correct cache object routing, retry identity, expiration,
+  key rotation, concurrent commits, disable and backup/restore.
+- Configure private ingress behind operator-controlled access gateway
+  (e.g. Cloudflare Access), rate limits and spending limits. Ingress
+  code also checks a strong random bearer token's SHA-256 digest.
+  No Access JWT validation is implemented in this code: gateway must
+  be configured independently. No default route or token exists.
+- Reader config pins CMC_ENABLED, CMC_MODE, CMC_PRODUCTION_APPROVED,
+  CMC_KEY_ID, CMC_PUBLIC_KEY (canonical base64 Ed25519 raw key),
+  CMC_APPROVAL_SHA256 (uppercase hex), CMC_COLLECTOR_REVISION (40 lowercase
+  hex), CMC_MIN_SEQUENCE (canonical positive decimal). In rehearsal
+  never set production flags. Ingress config pins CMC_INGRESS_ENABLED,
+  CMC_INGRESS_MODE, CMC_INGRESS_TOKEN_SHA256 (uppercase digest).
+- Select mode-specific isolated namespace, no reuse from staging v0.8.2.
+  Do not reset durable state to resolve a sequence/cache error.
+- Persist exact signed raw envelope plus sequence and SHA-256 before the
+  authorized transport. producer.mjs takes a callback for durable save
+  and callback for send. It does not configure network transport. On
+  UNKNOWN, reconcile original hash/sequence and retry exact bytes only
+  while valid. Never recreate/sign a new sequence blindly.
+- Health monitor validates /health exact mode and TTL; 503 or silence
+  indicates unavailable. Cache health does NOT prove chain health; keep
+  producer collection and quota/readiness monitoring separately.
+- Test local /pairs, /summary, /ticker, /orderbook, /trades, /health
+  with no data, synthetic test data, wrong key, stale data and outages.
+  Public reader must never allow POST, serve production if disabled,
+  return synthetic market data in production mode, or query nodes.
+- Runtime verification pending; current Node tests use mock DO storage.
+  Provider accounts, endpoints, secrets and deployment were not accessed.
+
+C. PRODUCTION ENABLEMENT (NOT APPROVED BY THIS RELEASE)
+- Only after real data acceptance and cloud rehearsal pass: review and
+  approve producer adapter, acceptance manifest, pinned release,
+  source identity and independent operation, actual request quotas,
+  signed publication process, genuine data coverage and book depth.
+- Configure a separate mode and trust anchor with exact operator
+  approval digest; activation must be deliberate. Current examples
+  intentionally have CMC_ENABLED=false, CMC_PRODUCTION_APPROVED=false,
+  CMC_INGRESS_ENABLED=false. No CMC-facing URL until real statistics are
+  independently reconciled against public exchange UI.
+- Start with least privileges, small request budgets, monitor cache
+  timestamps, storage, ingress rejections, and collector health.
+  Confirm API responses match public DEX markets before CMC submission.
+- API does not prove listing acceptance. CoinMarketCap tracked exchange
+  guidelines require public functional trading pages, matching API
+  statistics, summary endpoint offering last prices/24h volume,
+  spot/derivative designation, publicly viewable market pairs/books,
+  exchange representative and generally at least 60 days of operation.
+  Source: https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria
+  Use official submission form only after project is eligible. Final
+  wrapped asset/ticker mapping and route attribution require review.
+
+D. STOP / ROLLBACK
+- On uncertainty, disable ingress and reader (both flags off), remove
+  routes/gateway access as appropriate, and verify 503 without stale
+  downstream cache. Stop collector scheduling independently.
+- Preserve cache DO storage and sequence floor; preserve signed artifacts,
+  quota ledger and source checkpoints. Never delete or reset to resume.
+- Rotate exposed publication credentials; old cached approval/key
+  fingerprint will be withheld under current policy. New signed envelope
+  must reconcile previous durable checkpoint and next sequence.
+- On reorg/rollback or state mismatch, stop-and-reconcile. Current
+  implementation refuses lower/same-height inconsistent checkpoint/book
+  updates; no automated emergency reset. A trusted publisher's forward
+  checkpoint link is asserted evidence, not proof verified by Cloudflare.
+- Redeploy backward code only if schema/sequence compatibility explicitly
+  checked; otherwise keep disabled and forward-fix. Retain backup and
+  independent audit record. Never touch frozen DEX infrastructure.
+
+Reference runtime documentation:
+https://developers.cloudflare.com/durable-objects/get-started/
+https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
+https://developers.cloudflare.com/durable-objects/platform/limits/

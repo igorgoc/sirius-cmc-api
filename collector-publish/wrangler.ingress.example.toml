@@ -1,0 +1,14 @@
+# Example only. Separate private ingress, not a public CMC route.
+name = "sirius-cmc-ingress-v084"
+main = "ingress.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = false
+preview_urls = false
+[vars]
+CMC_INGRESS_ENABLED = "false"
+CMC_INGRESS_MODE = "rehearsal"
+# CMC_INGRESS_TOKEN_SHA256 intentionally missing.
+[[durable_objects.bindings]]
+name = "MARKET_CACHE"
+class_name = "MarketCache"
+script_name = "sirius-cmc-reader-v084"

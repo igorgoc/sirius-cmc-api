@@ -1,0 +1,17 @@
+# Example only. No deployment until independent acceptance. No routes.
+name = "sirius-cmc-reader-v084"
+main = "worker-entry.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = false
+preview_urls = false
+[vars]
+CMC_ENABLED = "false"
+CMC_MODE = "rehearsal"
+CMC_PRODUCTION_APPROVED = "false"
+# No default publisher, approval, revision or sequence floor.
+[[durable_objects.bindings]]
+name = "MARKET_CACHE"
+class_name = "MarketCache"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MarketCache"]

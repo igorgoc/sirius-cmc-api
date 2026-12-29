@@ -22,6 +22,11 @@ collector/*.local.json
 collector-ops/policy.json
 collector-ops/policy.local.json
 collector-ops/*.local.json
+collector-publish/*.local.json
+collector-publish/wrangler.toml
+collector-publish/wrangler.reader.toml
+collector-publish/wrangler.ingress.toml
+publish-local-data/
 rehearsal-*/
 test-run.txt
 reader-results.json
