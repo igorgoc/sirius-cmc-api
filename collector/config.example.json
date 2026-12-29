@@ -1,0 +1,19 @@
+{
+  "network": "testnet2",
+  "publicationAllowed": false,
+  "collectBookDiagnostics": false,
+  "dataDir": "collector-local-data",
+  "nodeOrigins": [],
+  "anchorHeight": null,
+  "anchorParentHash": null,
+  "confirmations": null,
+  "maxBlocks": 5,
+  "maxRollback": 360,
+  "maxTipAgeMs": 120000,
+  "maxTipLag": 5,
+  "maxRequestsPerSource": 80,
+  "maxPages": 10,
+  "pageSize": 100,
+  "timeoutMs": 5000,
+  "maxBytes": 4194304
+}

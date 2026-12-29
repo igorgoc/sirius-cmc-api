@@ -15,6 +15,10 @@ node_modules/
 demo-*/
 verification-*/
 local-evidence/
+collector-local-data/
+collector/config.json
+collector/config.local.json
+collector/*.local.json
 test-run.txt
 reader-results.json
 sqlite-results.txt

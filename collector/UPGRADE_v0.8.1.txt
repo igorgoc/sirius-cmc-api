@@ -1,0 +1,88 @@
+SIRIUS CMC API | COLLECTOR & ORDER BOOK v0.8.1
+29 December 2026 | Independent repo | Offline verification
+
+This additive collector revision supersedes the v0.8.0 collector folder.
+Target: igorgoc/sirius-cmc-api at capture commit
+a76f0dde28f39e0c430d9186d13101b9978a2e42 (v0.7.2 + captures).
+The base API and 58 developer-supplied captures remain unchanged.
+No GitHub writes, deployments, live RPC calls, wallet keys, DEX changes.
+
+NEW IN v0.8.1
+1. Latest-state two-source order book collector for XPX/USDT and XPX/BNB.
+   Read-only /exchange/sell/{mosaicId} and /exchange/buy/{mosaicId}
+   calls use pinned assets, bounded GET-only transport and explicit config.
+2. Strict DTO parsing, exact uint64 and rational calculations, duplicate
+   owner checks, bid/ask orientation, independent raw offer reconciliation,
+   conservative directional 24-decimal prices and 6-decimal XPX depth.
+   Refuses expired/exhausted entries, incomplete responses, wrong asset,
+   unexpected residual schema or ambiguous binary64 vs integer rounding.
+   In the captured USDT ask, remaining escrow is 319629081 XPX atomic,
+   while floor(initialCost * amount / initialAmount) gives executable
+   depth 319629080. These are not interchangeable. The book remains
+   diagnostic pending protocol and complete executable-depth validation.
+3. Two sources must report the same fresh, unchanged block header and
+   different hostnames/node keys before and after the entire book read.
+   If a block changes mid-read, sources disagree, or a side is unavailable,
+   BOOK_UNAVAILABLE; no stale or invented zero depth. A genuine [] side
+   remains empty. No unbounded retry loop.
+4. Optional bounded header path from the trade checkpoint to the book tip
+   verified across both sources. Different-height trade/book data cannot
+   be joined without that link. Trade and book timestamps stay separate.
+   Rejection if incomplete 24h trade history, stale time, network mismatch
+   or inconsistent checkpoints.
+5. The one-shot CLI can request book diagnostics only after the collector
+   reports a complete 24h window and only with collectBookDiagnostics=true.
+   Example config sets false. Attempted book failure exits nonzero and
+   produces no combined data. Separate bounded source budget; no scheduler.
+   This is a local diagnostic join, not a public API, not a signature or
+   cryptographic historical order-book proof. publicationAllowed=false
+   and historicalStateVerified=false throughout.
+
+FILES/UPGRADE
+1. Use the independent CMC checkout at the pinned capture commit.
+2. If previously importing v0.8.0, review the diff and replace only
+   its collector/ folder with v0.8.1. Otherwise add collector/ directly.
+   Do not overwrite any developer customizations: apply changes via review.
+   Existing v0.8.0 SQLite schema unchanged; keep backup if upgrading.
+3. Run Node 24 (tested v24.24.0):
+   node --import ./offline-guard.mjs --test collector/test-capture-decoder.mjs collector/test-collector.mjs collector/test-orderbook.mjs
+   npm run verify:offline -- verification-collector-v081
+   If OS temp is missing, use a local scratch TMPDIR.
+4. Expected 43 collector test groups (12 original capture + 19 collector
+   + 12 order book). Baseline 121 tests rerun separately: 164 combined.
+   Fresh ZIP extraction should reproduce 43/43. GitHub CI not run here.
+5. Review and add tests to separate CMC CI, no deployment.
+   Keep database, local config and verification outputs gitignored.
+   The ZIP contains source, tests, result log, this upgrade guide and
+   previous v0.8.0 operating limitations. No duplicated captured data.
+
+EVIDENCE LIMITATIONS
+Actual order book payloads (including the empty BNB bid side) were supplied
+by developer, but not captured with proven height boundaries. Two agreeing
+sources, before/after header brackets, empty-block page and the full-day
+window/reorg are simulated in tests, not independent live observations.
+A same-tip bracket does not prove that the REST database has indexed all
+state or that a returned book is complete/confirmed. Provider independence,
+state-height synchronization and exact depth semantics still require
+separate verification. Under 15-second blocks a sequential book sample
+may often span a block boundary; withholding it is deliberate. Do not retry
+aggressively; measure source quota and timing. Direct-leg diagnostics only;
+route candidates and synthetic BNB/USDT depth withheld.
+
+REMAINING
+- Complete 9718271 aggregate roots or equivalent authentic full-block
+  capture, second independent capture, empty confirmed-search page and
+  chronological 24h data as previously requested.
+- Obtain real order book snapshots with bracketing heights/hash, independent
+  provider agreement and evidence of REST indexing synchronization and
+  side completeness. Verify live Testnet 2 only after separate authorization.
+- Resource optimization: full per-block verification has material provider
+  request volume (~34,560/day before extra reads). Book sampling adds
+  further requests and should be scheduled only after rate/budget testing.
+  No ThinkPad/DEX API requests, no additional SuperContract execution.
+- Confirm venue attribution, BNB/USDT route accounting, wrapped asset
+  identity, CMC schema. Complete production authentication, revocation,
+  cache and public reader on isolated infrastructure.
+
+VERDICT: GO for offline integration and review. NO-GO for production
+publication or scheduling until all remaining gates pass.
