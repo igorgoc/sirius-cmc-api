@@ -1,0 +1,13 @@
+{
+  "name": "sirius-cmc-api",
+  "version": "0.7.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --import ./offline-guard.mjs --test test-indexer.mjs test-market-data.mjs test-rest-worker.mjs test-book-evidence.mjs test-sqlite-config.mjs test-mainnet-reference.mjs test-sdk-reference.mjs test-audit-v071.mjs test-repository-isolation.mjs",
+    "verify:offline": "node --import ./offline-guard.mjs verify-offline.mjs"
+  }
+}

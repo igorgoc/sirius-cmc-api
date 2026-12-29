@@ -1,0 +1,55 @@
+{"fixture":true,"status":"CATCHING_UP","progressed":3,"verifiedHeight":102}
+{"fixture":true,"status":"READY_FIXTURE","progressed":3,"verifiedHeight":105}
+{
+  "fixture": true,
+  "storage": {
+    "blocks": 6,
+    "fills": 4,
+    "roots": 3,
+    "height": 105,
+    "integrity": "ok"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Sirius-Data-Mode": "TESTNET2-FIXTURE",
+      "X-Sirius-As-Of-Ms": "1799999990000",
+      "X-Sirius-Window-Start-Ms": "1799913590000",
+      "X-Sirius-Expires-At-Ms": "1800000110000"
+    },
+    "body": [
+      {
+        "ticker_id": "XPX_USDT",
+        "base_currency": "XPX",
+        "quote_currency": "USDT",
+        "type": "spot",
+        "last_price": "0.0001",
+        "base_volume": "1300",
+        "quote_volume": "0.132",
+        "high": "0.00011",
+        "low": "0.0001",
+        "bid": "0.00009",
+        "ask": "0.00011",
+        "trade_count": 3,
+        "last_trade_timestamp": 1799999980000
+      },
+      {
+        "ticker_id": "XPX_BNB",
+        "base_currency": "XPX",
+        "quote_currency": "BNB",
+        "type": "spot",
+        "last_price": "0.0000001",
+        "base_volume": "1000",
+        "quote_volume": "0.0001",
+        "high": "0.0000001",
+        "low": "0.0000001",
+        "bid": "0.00000009",
+        "ask": "0.00000012",
+        "trade_count": 1,
+        "last_trade_timestamp": 1799999980000
+      }
+    ]
+  }
+}

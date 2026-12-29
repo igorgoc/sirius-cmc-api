@@ -1,0 +1,111 @@
+SIRIUS DEX | COINMARKETCAP MARKET-DATA API
+Offline correctness and security review
+29 December 2026 | v0.7 audited; v0.7.1 fixes retained in standalone v0.7.2
+
+EXECUTIVE VERDICT
+GO for offline developer review and synthetic integration testing.
+NO-GO for public Mainnet market-data publishing or CMC submission.
+The design avoids any need for requests to the ThinkPad or SuperContract
+execution. No real API deployment, RPC calls, or blockchain transactions
+were performed. This is a self-review of our own code, not an external
+security certification. No new critical/high code-level defect was
+established in the fixture scope; production readiness remains unproven.
+
+1. CONFIRMED FINDINGS AND CORRECTIONS (original v0.7 line references)
+CMC-M-01 | Medium - Inconsistent published metrics accepted.
+snapshot-envelope.mjs:6-23. Original validation checked field shape but
+not consistency between summary, visible executions and depth. Local
+synthetic check confirmed an inconsistent zero volume summary was accepted.
+Fix: v0.7.1 snapshot-envelope.mjs:11-69 validates exact positive quantities,
+unique trade IDs, last price/time, bid/ask, ordered depth and volume/high/low
+consistency when all trades in the window are visible. For a truncated
+200-trade preview only conservative bounds are possible. The full index
+remains the source of volume truth. SQLite readers share this validation.
+Status: fixed in tested fixture paths.
+
+CMC-M-02 | Medium - Reference coverage could accept repeated root identity
+across distinct blocks. indexer.mjs:109-129. Synthetic duplicate-root cycle
+advanced its checkpoint in v0.7 despite the conflicting identity; SQLite's
+unique root constraint already covered its own path.
+Fix: v0.7.1 indexer.mjs:120-136 checks root uniqueness across retained and
+new blocks after rollback. Status: fixed in tested reference paths.
+
+CMC-L-01 | Low - Inconsistent expiry and trade coverage validation.
+market-data.mjs:32-40,56-64,92. The builder returned a snapshot at exact
+expiry even though the reader correctly rejected it. Direct input validation
+also did not constrain a fill to the stated archive start, or uint64 bound.
+Fix: v0.7.1 market-data.mjs:32-42,58-67; indexer.mjs:141. Consistent
+exclusive expiry, bounded TTL, coverage and exact integer checks.
+Status: fixed in tested paths.
+
+CMC-L-02 | Low - Reader request ambiguity and window metadata.
+signed-worker.mjs:12-16; market-data.mjs:90-95. Unknown routes consumed
+cache reads and repeated query keys were collapsed. The volume window
+was not explicit at the reader boundary.
+Fix: v0.7.1 signed-worker.mjs:12-24 and market-data.mjs:92-95. Strict
+route and query handling, as-of/window/expiry headers and explicit
+fixture-only mode; signed scope and cache key version updated.
+Status: fixed in tested paths.
+
+2. TEST EVIDENCE AND DEMO
+Prior v0.7.1: 108 original tests plus 9 audit groups (117/117).
+Standalone v0.7.2: all 117 retained plus 4 repository-boundary tests
+(121/121). No market-calculation, decoder, signed-fixture protocol or
+data-source logic was changed. The package now has private standalone
+identity, an offline test-only CI workflow, no active Wrangler config,
+and a one-command local evidence generator. The global fetch guard is
+defense in depth, not a network sandbox. GitHub CI and Cloudflare were
+not run. The old v0.7.1 signature domain and cache key are deliberately
+retained for fixture compatibility, not a production trust anchor.
+Tests
+cover complete and truncated windows, consistent summary and depth,
+data range and expiry, historical root identity, signed publication
+validation, route/query restrictions and fixture-only acceptance.
+Node 24.24.0; no package installation or deployment. Local signed-cache
+crawler demo produced eight successful responses, including both direct
+pairs. Output is fully synthetic: XPX_USDT base volume 1300, quote volume
+0.132; XPX_BNB base volume 1000, quote volume 0.0001. These numbers must
+never be submitted to a tracker as real figures. BNB_USDT is not offered.
+
+3. COINMARKETCAP INTEGRATION REQUIREMENTS (reviewed 29 December 2026)
+Official listing guidelines require matching website and API statistics,
+a summary with price and 24-hour volume, a market-type field, generally
+60 days of operation for tracked exchange listing, public orderbook/pair
+access without login, direct unambiguous asset URLs and a representative.
+Market-pair additions must have meaningful activity. Meeting the guidelines
+does not guarantee listing. CMC also describes DEXScan chain integration
+as a separate route to on-chain discoverability. Sirius-specific support
+was not confirmed; a CoinMarketCap decision is required.
+Source: https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria/
+The official linked Ideal API Endpoint document could not be retrieved
+in readable form from the research tool. Exact path schemas, numeric types,
+pair mapping and ingestion behavior have not been contract-tested with CMC.
+Source: https://docs.google.com/document/d/1S4urpzUnO2t7DmS_1dc4EL4tgnnbTObPYXvDeBnukCg/edit
+
+4. REMAINING PRODUCTION GATES (NOT CODE DEFECTS)
+A. Obtain operator-provided raw confirmed Mainnet/Testnet captures including
+   trades, partial fills, aggregate children, actual receipts, all pages,
+   canonical book/checkpoint and asset metadata. Testnet-only evidence first.
+B. Independent production collector: finality and source independence,
+   durable contiguous indexing, verified-only high water, historical order
+   reconstruction, bounded budgets, retention, recovery and scale testing.
+C. Confirm market identifiers and wUSDT/wBNB mapping with CMC; no fabricated
+   third market or synthetic liquidity, no duplicate routed-volume claims.
+D. Separate cache publication identity and authenticated writer; monotonic
+   publication version, explicit invalidation/revocation on degraded indexer,
+   key rotation and Cloudflare runtime validation. A valid older signed KV
+   snapshot can remain available until expiry; local SQLite invalidation
+   alone does not invalidate a remote cache. The existing code is not
+   deployed and this is an unresolved production architecture requirement.
+E. Public exchange UI and direct market URLs, representative and operational
+   record, tracked listing application and CMC ingestion validation.
+F. Only after these pass, separate authorization to publish real data via
+   independent hosting. No changes or load imposed on frozen DEX runtime.
+
+CONCLUSION
+The standalone Option A repository packaging preserves the earlier
+independent indexer architecture (originally called architecture Option B).
+No actual repository was created. The corrected offline market-data
+calculation and reader are useful
+developer-ready reference code, not a finished production integration.
+The next meaningful milestone is authorized real-data contract validation.

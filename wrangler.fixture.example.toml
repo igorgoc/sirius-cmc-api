@@ -1,0 +1,12 @@
+# OFFLINE FIXTURE EXAMPLE ONLY. Do not rename to wrangler.toml or deploy.
+# Intentionally invalid namespace ID: replace only after separate authorization.
+name = "sirius-cmc-api-fixture"
+main = "signed-worker.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = false
+preview_urls = false
+[[kv_namespaces]]
+binding = "MARKET_SNAPSHOT_TESTNET"
+id = "REPLACE_ONLY_WITH_AUTHORIZED_ISOLATED_FIXTURE_NAMESPACE"
+# No FIXTURE_PUBLISHER_PUBLIC_KEY configured by default. The reader fails
+# closed until an isolated fixture trust anchor is separately provisioned.

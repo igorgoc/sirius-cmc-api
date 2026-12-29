@@ -1,0 +1,81 @@
+SIRIUS DEX / COINMARKETCAP API v0.7.2
+Developer testing instructions - OFFLINE ONLY
+
+PURPOSE
+Verify that the API correctly calculates and serves market statistics without using real funds, live nodes, the ThinkPad, or SuperContract execution. Use a developer PC, not the production system. Do not deploy the wrangler.fixture.example.toml or upload fixture data.
+
+1. PREPARE
+Extract Sirius_CMC_API_Standalone_v0.7.2.zip to a fresh directory. Open a terminal in its sirius-cmc-api root. Node.js >=22.13 required; Node 24.24.0 freshly rerun against the ZIP in this environment. No npm dependencies need installation. No keys or RPC credentials are needed.
+
+    node --version
+    npm run verify:offline -- verification-first
+
+This one command runs the complete test suite, signs and reads synthetic
+snapshots, checks the expected market values, and verifies SQLite indexing.
+It creates a new results directory, refuses overwrite and exits nonzero if
+any check fails. For tests alone: npm test.
+Inspect verification-first/test-run.txt and verification-summary.json.
+Steps 2 and 3 below are manual alternatives for reviewing the same checks.
+Use a fresh directory name on each verification run.
+
+Check the command exits successfully and test-run.txt ends with 121 tests, 121 pass, 0 fail, 0 skipped. Use a fresh extracted copy if rerunning a release validation.
+
+2. SIMULATE A COINMARKETCAP CRAWLER
+    node --import ./offline-guard.mjs demo-cmc-reader.mjs > reader-results.json
+
+Open reader-results.json. Check all 8 response statuses are 200, and all carry the X-Sirius-Data-Mode: TESTNET2-FIXTURE header. Routes:
+    /health, /pairs, /summary, /ticker
+    /orderbook?ticker_id=XPX_USDT
+    /orderbook?ticker_id=XPX_BNB
+    /trades?ticker_id=XPX_USDT
+    /trades?ticker_id=XPX_BNB
+
+This is an in-process request simulation, not an actual CoinMarketCap request or a live server. Confirm /summary contains both direct spot pairs and the following synthetic reference values:
+
+Pair          Last price      Base vol.   Quote vol.   Trades (24h)
+XPX_USDT      0.0001          1300        0.132        3
+XPX_BNB       0.0000001       1000        0.0001       1
+
+Base = XPX; quote = USDT or BNB. All quantities are artificial.
+BNB_USDT must not appear in published pairs in this release.
+
+3. VERIFY DURABLE INDEXING
+    node --import ./offline-guard.mjs demo-sqlite.mjs --demo demo-sqlite-new > sqlite-results.txt
+
+Use a previously nonexistent directory name. Expect:
+    CATCHING_UP, verifiedHeight 102
+    READY_FIXTURE, verifiedHeight 105
+    blocks 6, fills 4, roots 3, integrity "ok"
+    response.status 200
+The full test suite also verifies restart, reorg replay and cache invalidation.
+
+4. OPTIONAL LOCAL HTTP PREVIEW
+Terminal A:
+    node --import ./offline-guard.mjs demo.mjs --demo demo-http-new
+    node --import ./offline-guard.mjs serve-cache.mjs --demo demo-http-new
+
+Terminal B:
+    curl -i http://127.0.0.1:8932/health
+    curl -i http://127.0.0.1:8932/summary
+    curl -i http://127.0.0.1:8932/pairs
+
+These are local fixture preview routes, not the signed Worker implementation. Expect 200 while the fixture is fresh. It expires approximately two minutes after its as-of time; wait two minutes and verify the summary returns 503, not fake zero volumes. Stop the server with Ctrl+C. Fresh directory required for regeneration. No public tunnel.
+
+5. SAFETY AND CORRECTNESS ACCEPTANCE
+Review test-run.txt for passing tests covering:
+[ ] Confirmed fills only; creation, cancellation and pending activity excluded.
+[ ] Exact decimal prices, correct base/quote volumes and rolling 24-hour window.
+[ ] Duplicate fills rejected or deduplicated as appropriate.
+[ ] Missing pages, source disagreement, stale data and reorgs handled safely.
+[ ] Order-book consistency, snapshot expiry and signed-cache validation.
+[ ] Fixture-only identity and separation from Mainnet.
+[ ] No live requests, deposits, signing or production deployment.
+[ ] No edits to DEX, wallet, bridge, signers or Watchtower.
+
+6. REPORT BACK
+Please return: Node version, verification-summary.json, test-run.txt, reader-results.json, sqlite-results.txt, and any failures with exact command/output from verification-first/. Do not include the local SQLite database. Include the standalone GitHub repository URL and CI run when available. Mark the optional local preview PASS / FAIL / NOT RUN. Never attach credentials, private keys or sensitive production data.
+
+Expected verdict: GO for offline development only if all mandatory tests pass; otherwise investigate the failure. The 121 tests, 8 reader responses and SQLite demo were rerun successfully in our standalone v0.7.2 review. The optional loopback demonstration was not rerun here.
+
+NEXT PHASE
+Before a live-data integration can be approved, supply sanitized operator-authorized Testnet 2 captures of confirmed trades (including partial fills and aggregate transactions), complete paginated blocks/receipts, asset metadata and order books. Implement and separately review the actual collector and publication service. CoinMarketCap format and listing acceptance must still be validated. Never publish or submit the synthetic fixture values.

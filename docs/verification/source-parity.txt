@@ -1,0 +1,1 @@
+v0.7.1 -> v0.7.2: all 33 original .mjs modules/tests are byte-for-byte identical. New modules: offline-guard.mjs, test-repository-isolation.mjs, verify-offline.mjs.

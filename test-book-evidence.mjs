@@ -1,0 +1,27 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {reconcileBookFixtures,classifyExchangeEntity} from './book-evidence.mjs';
+import {fixtures,sourcesOf} from './fixtures.mjs';
+import {runCycle,emptyState,validateConfig} from './indexer.mjs';
+const H=c=>c.repeat(64);
+function evidence(){
+ const x=fixtures();const expected={network:'testnet2',networkType:168,height:105,blockHash:x.archives[0].blocks[5].hash,generationHash:x.config.generationHash,assets:x.config.assets,divisibility:{XPX:6,USDT:6,BNB:6}};
+ const row=(owner,amount,initialAmount,initialCost,residualCost)=>({owner:H(owner),amount,initialAmount,initialCost,deadline:'110',...(residualCost===undefined?{}:{residualCost})});
+ const mk=(mosaicId,sell,buy)=>({mosaicId,sellComplete:true,buyComplete:true,sell,buy});
+ const a={schemaVersion:1,fixture:true,network:'testnet2',networkType:168,evidenceKind:'synthetic_height_pinned_archive',sourceUrl:'https://a.invalid',height:expected.height,blockHash:expected.blockHash,generationHash:expected.generationHash,complete:true,confirmedOnly:true,pairs:{
+ XPX_USDT:mk(expected.assets.USDT,[row('A','90000','90000','1000000000'),row('B','45000','90000','1000000000')],[row('C','99000','110000','1000000000','900000000')]),XPX_BNB:mk(expected.assets.BNB,[row('D','90','90','1000000000')],[row('E','108','120','1000000000','900000000')])}};
+ const b=structuredClone(a);b.sourceUrl='https://b.invalid';return {x,expected,captures:[a,b]};
+}
+const run=z=>reconcileBookFixtures(z.captures,z.expected);
+test('documentation types do not conflate order placement or SDA with execution',()=>{assert.equal(classifyExchangeEntity(16733),'ORDER_ADD');assert.equal(classifyExchangeEntity(16989),'EXECUTION_CANDIDATE');assert.equal(classifyExchangeEntity(17245),'ORDER_REMOVE');assert.equal(classifyExchangeEntity(16746),'SDA_PLACE_NOT_PROVEN_EXECUTION');assert.equal(classifyExchangeEntity(17002),'SDA_REMOVE')});
+test('book direction, exact price and aggregate partial quantities',()=>{const z=evidence();const book=run(z);assert.deepEqual(book.pairs.XPX_USDT.bids,[['0.00009','1500']]);assert.deepEqual(book.pairs.XPX_USDT.asks,[['0.00011','900']]);assert.deepEqual(book.pairs.XPX_BNB.bids,[['0.00000009','1000']]);});
+test('row ordering and uint64 DTO representation canonicalize',()=>{const z=evidence();const b=z.captures[1].pairs.XPX_USDT.sell;b.reverse();b[0].amount=[45000,0];assert.deepEqual(run(z).pairs.XPX_USDT.bids,[['0.00009','1500']]);});
+test('normalized raw evidence differs even when depth is identical',()=>{const z=evidence();z.captures[1].pairs.XPX_USDT.sell[0].owner=H('F');assert.throws(()=>run(z),/disagreement/)});
+test('missing side or pair fails closed',()=>{let z=evidence();z.captures[1].pairs.XPX_USDT.sellComplete=false;assert.throws(()=>run(z),/Incomplete side/);z=evidence();delete z.captures[0].pairs.XPX_BNB;assert.throws(()=>run(z),/pair coverage/)});
+test('missing height, wrong hash, genesis, mosaic and network rejected',()=>{for(const [field,value,pattern] of [['height',106,/checkpoint/],['blockHash',H('F'),/checkpoint/],['generationHash',H('F'),/genesis/],['networkType',184,/offline/]]){const z=evidence();z.captures[0][field]=value;assert.throws(()=>run(z),pattern)}const z=evidence();z.captures[0].pairs.XPX_USDT.mosaicId=z.expected.assets.BNB;assert.throws(()=>run(z),/mosaic/)});
+test('same-host and nonhistorical evidence rejected',()=>{let z=evidence();z.captures[1].sourceUrl='https://a.invalid.:8080';assert.throws(()=>run(z),/distinct/);z=evidence();z.captures[0].evidenceKind='current_tip';assert.throws(()=>run(z),/historical/)});
+test('expired, duplicate and zero quantities rejected',()=>{let z=evidence();z.captures[0].pairs.XPX_USDT.sell[0].deadline='105';assert.throws(()=>run(z),/Expired/);z=evidence();z.captures[0].pairs.XPX_USDT.sell.push(z.captures[0].pairs.XPX_USDT.sell[0]);assert.throws(()=>run(z),/Duplicate/);z=evidence();z.captures[0].pairs.XPX_USDT.sell[0].amount='0';assert.throws(()=>run(z),/quantities/)});
+test('missing or insufficient residual and ambiguous numeric precision rejected',()=>{let z=evidence();delete z.captures[0].pairs.XPX_USDT.buy[0].residualCost;assert.throws(()=>run(z),/Missing buy/);z=evidence();z.captures[0].pairs.XPX_USDT.buy[0].residualCost='1';assert.throws(()=>run(z),/Residual/);z=evidence();z.captures[0].pairs.XPX_USDT.sell[0].initialCost='9007199254740993';assert.throws(()=>run(z),/rounding/)});
+test('unverified divisibility and optimistic data rejected',()=>{let z=evidence();z.expected.divisibility.BNB=18;assert.throws(()=>run(z),/divisibility/);z=evidence();z.captures[0].confirmedOnly=false;assert.throws(()=>run(z),/optimistic/)});
+test('valid empty complete market remains empty, not invented',()=>{const z=evidence();for(const c of z.captures){c.pairs.XPX_BNB.sell=[];c.pairs.XPX_BNB.buy=[]}assert.deepEqual(run(z).pairs.XPX_BNB,{confirmedOnly:true,bids:[],asks:[]})});
+test('end-to-end reconciled offline raw book integrates indexer without altering trade volumes',async()=>{const z=evidence();const book=run(z);for(const a of z.x.archives)a.books=structuredClone(book);let r=await runCycle({config:z.x.config,sources:sourcesOf(z.x),state:emptyState(validateConfig(z.x.config)),now:z.x.now});r=await runCycle({config:z.x.config,sources:sourcesOf(z.x),state:r.state,now:z.x.now});assert.equal(r.status,'READY_FIXTURE');assert.equal(r.snapshot.summary.XPX_USDT.bid,'0.00009');assert.equal(r.snapshot.summary.XPX_USDT.base_volume,'1300');assert.equal(r.snapshot.summary.BNB_USDT,undefined)});

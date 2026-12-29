@@ -1,0 +1,24 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {buildSnapshot,handleRequest} from './market-data.mjs';
+import {fixture} from './market-fixture.mjs';
+const now=1_800_000_000_000;
+const fresh=()=>fixture(now);
+const build=x=>buildSnapshot(x,{now,allowFixture:true});
+test('exact volume in both currencies and latest price',()=>{
+ const s=build(fresh());
+ assert.equal(s.summary.XPX_USDT.base_volume,'300');
+ assert.equal(s.summary.XPX_USDT.quote_volume,'0.032');
+ assert.equal(s.summary.XPX_USDT.last_price,'0.0001');
+ assert.equal(s.summary.XPX_BNB.quote_volume,'0.0001');
+});
+test('identical fills deduplicated',()=>{let x=fresh();x.trades.push({...x.trades[0]});assert.equal(build(x).summary.XPX_USDT.trade_count,2);});
+test('conflicting duplicate rejected',()=>{let x=fresh();x.trades.push({...x.trades[0],quoteAmount:'10'});assert.throws(()=>build(x),/Conflicting/);});
+test('unverified fill rejected',()=>{let x=fresh();x.trades[0].confirmed=false;assert.throws(()=>build(x),/Unverified/);});
+test('exact half-open rolling window boundary',()=>{let x=fresh();x.trades[0].timestampMs=now-86400000;assert.equal(build(x).summary.XPX_USDT.base_volume,'200');});
+test('stale and incomplete data fail closed',()=>{let x=fresh();x.complete=false;assert.throws(()=>build(x),/coverage/);assert.throws(()=>buildSnapshot(fresh(),{now:now+120001,allowFixture:true}),/stale/);});
+test('Mainnet and implicit fixture publishing disallowed',()=>{let x=fresh();x.network='mainnet';assert.throws(()=>build(x),/fixtures only/);assert.throws(()=>buildSnapshot(fresh(),{now}),/fixtures only/);});
+test('no fabricated price when empty',()=>{let x=fresh();x.trades=[];let s=build(x);assert.equal(s.summary.XPX_USDT.last_price,null);assert.equal(s.summary.XPX_USDT.base_volume,'0');});
+test('confirmed-only book and sorted aggregated levels',()=>{let x=fresh();x.books.XPX_USDT.bids.push(['0.00008','5'],['0.00009','2']);assert.deepEqual(build(x).books.XPX_USDT.bids,[['0.00009','1002'],['0.00008','5']]);x.books.XPX_USDT.confirmedOnly=false;assert.throws(()=>build(x),/confirmed orderbook/);});
+test('read-only routes, invalid pair, expiry, limit',()=>{let s=build(fresh());let r=(path,query={},method='GET',t=now)=>handleRequest(s,{path,query,method,now:t});assert.equal(r('/summary').status,200);assert.equal(r('/trades',{ticker_id:'XPX_USDT',limit:'1'}).body.length,1);assert.equal(r('/trades',{ticker_id:'BNB_USDT'}).status,404);assert.equal(r('/summary',{},'POST').status,405);assert.equal(r('/summary',{},'GET',now+120000).status,503);assert.equal(r('/orderbook',{ticker_id:'XPX_USDT',limit:'1.2'}).status,400);});
+test('invalid decimal, timestamps and unexpected synthetic pair refused',()=>{for(const patch of [{baseAmount:'1e2'},{timestampMs:now+1},{pair:'BNB_USDT'},{finalityVerified:false}]){let x=fresh();Object.assign(x.trades[0],patch);assert.throws(()=>build(x));}});

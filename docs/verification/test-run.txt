@@ -1,0 +1,736 @@
+TAP version 13
+# Subtest: audit: public summary and recent execution preview agree
+ok 1 - audit: public summary and recent execution preview agree
+  ---
+  duration_ms: 15.039291
+  type: 'test'
+  ...
+# Subtest: audit: public preview cannot contain malformed quantity, duplicate ID or inconsistent price
+ok 2 - audit: public preview cannot contain malformed quantity, duplicate ID or inconsistent price
+  ---
+  duration_ms: 12.677015
+  type: 'test'
+  ...
+# Subtest: audit: positive ordered depth and best prices enforced
+ok 3 - audit: positive ordered depth and best prices enforced
+  ---
+  duration_ms: 2.990142
+  type: 'test'
+  ...
+# Subtest: audit: 200-trade display cap is not the 24h total
+ok 4 - audit: 200-trade display cap is not the 24h total
+  ---
+  duration_ms: 29.782868
+  type: 'test'
+  ...
+# Subtest: audit: expiry equality and unsafe or out-of-coverage values rejected
+ok 5 - audit: expiry equality and unsafe or out-of-coverage values rejected
+  ---
+  duration_ms: 2.412462
+  type: 'test'
+  ...
+# Subtest: audit: reference refuses duplicate root across distinct blocks
+ok 6 - audit: reference refuses duplicate root across distinct blocks
+  ---
+  duration_ms: 1.002139
+  type: 'test'
+  ...
+# Subtest: audit: signed publisher refuses inconsistent summary locally
+ok 7 - audit: signed publisher refuses inconsistent summary locally
+  ---
+  duration_ms: 79.939419
+  type: 'test'
+  ...
+# Subtest: audit: all intended reader routes retain fixture label and exact as-of window
+ok 8 - audit: all intended reader routes retain fixture label and exact as-of window
+  ---
+  duration_ms: 74.766472
+  type: 'test'
+  ...
+# Subtest: audit: direct reader refuses accidental non-fixture data
+ok 9 - audit: direct reader refuses accidental non-fixture data
+  ---
+  duration_ms: 13.446925
+  type: 'test'
+  ...
+# Subtest: documentation types do not conflate order placement or SDA with execution
+ok 10 - documentation types do not conflate order placement or SDA with execution
+  ---
+  duration_ms: 1.346127
+  type: 'test'
+  ...
+# Subtest: book direction, exact price and aggregate partial quantities
+ok 11 - book direction, exact price and aggregate partial quantities
+  ---
+  duration_ms: 19.920871
+  type: 'test'
+  ...
+# Subtest: row ordering and uint64 DTO representation canonicalize
+ok 12 - row ordering and uint64 DTO representation canonicalize
+  ---
+  duration_ms: 1.22209
+  type: 'test'
+  ...
+# Subtest: normalized raw evidence differs even when depth is identical
+ok 13 - normalized raw evidence differs even when depth is identical
+  ---
+  duration_ms: 1.576734
+  type: 'test'
+  ...
+# Subtest: missing side or pair fails closed
+ok 14 - missing side or pair fails closed
+  ---
+  duration_ms: 1.272456
+  type: 'test'
+  ...
+# Subtest: missing height, wrong hash, genesis, mosaic and network rejected
+ok 15 - missing height, wrong hash, genesis, mosaic and network rejected
+  ---
+  duration_ms: 4.541797
+  type: 'test'
+  ...
+# Subtest: same-host and nonhistorical evidence rejected
+ok 16 - same-host and nonhistorical evidence rejected
+  ---
+  duration_ms: 0.775037
+  type: 'test'
+  ...
+# Subtest: expired, duplicate and zero quantities rejected
+ok 17 - expired, duplicate and zero quantities rejected
+  ---
+  duration_ms: 1.040977
+  type: 'test'
+  ...
+# Subtest: missing or insufficient residual and ambiguous numeric precision rejected
+ok 18 - missing or insufficient residual and ambiguous numeric precision rejected
+  ---
+  duration_ms: 1.249682
+  type: 'test'
+  ...
+# Subtest: unverified divisibility and optimistic data rejected
+ok 19 - unverified divisibility and optimistic data rejected
+  ---
+  duration_ms: 0.842989
+  type: 'test'
+  ...
+# Subtest: valid empty complete market remains empty, not invented
+ok 20 - valid empty complete market remains empty, not invented
+  ---
+  duration_ms: 0.628887
+  type: 'test'
+  ...
+# Subtest: end-to-end reconciled offline raw book integrates indexer without altering trade volumes
+ok 21 - end-to-end reconciled offline raw book integrates indexer without altering trade volumes
+  ---
+  duration_ms: 13.973236
+  type: 'test'
+  ...
+# Subtest: bounded sequential catch-up, no publication until target
+ok 22 - bounded sequential catch-up, no publication until target
+  ---
+  duration_ms: 34.44024
+  type: 'test'
+  ...
+# Subtest: exact volume and canonical route legs (no synthetic BNB/USDT)
+ok 23 - exact volume and canonical route legs (no synthetic BNB/USDT)
+  ---
+  duration_ms: 18.210897
+  type: 'test'
+  ...
+# Subtest: different port on same host is not independent
+ok 24 - different port on same host is not independent
+  ---
+  duration_ms: 6.736922
+  type: 'test'
+  ...
+# Subtest: wrong generation hash / network rejected
+ok 25 - wrong generation hash / network rejected
+  ---
+  duration_ms: 4.203218
+  type: 'test'
+  ...
+# Subtest: stale and divergent tip rejected
+ok 26 - stale and divergent tip rejected
+  ---
+  duration_ms: 9.853083
+  type: 'test'
+  ...
+# Subtest: missing block and partial archive fail without skipping cursor
+ok 27 - missing block and partial archive fail without skipping cursor
+  ---
+  duration_ms: 7.862447
+  type: 'test'
+  ...
+# Subtest: different executed amount even under same block hash is rejected
+ok 28 - different executed amount even under same block hash is rejected
+  ---
+  duration_ms: 0.780305
+  type: 'test'
+  ...
+# Subtest: both sources agree on invalid parent: reject discontinuity
+ok 29 - both sources agree on invalid parent: reject discontinuity
+  ---
+  duration_ms: 6.846508
+  type: 'test'
+  ...
+# Subtest: unknown side and malformed uint64 refuse rather than omit
+ok 30 - unknown side and malformed uint64 refuse rather than omit
+  ---
+  duration_ms: 2.317729
+  type: 'test'
+  ...
+# Subtest: uint64 Catapult tuple precision
+ok 31 - uint64 Catapult tuple precision
+  ---
+  duration_ms: 0.607154
+  type: 'test'
+  ...
+# Subtest: orderbook disagreement fails
+ok 32 - orderbook disagreement fails
+  ---
+  duration_ms: 16.366009
+  type: 'test'
+  ...
+# Subtest: book must be pinned to finalized block
+ok 33 - book must be pinned to finalized block
+  ---
+  duration_ms: 5.101401
+  type: 'test'
+  ...
+# Subtest: insufficient history never publishes zero volume
+ok 34 - insufficient history never publishes zero volume
+  ---
+  duration_ms: 9.523237
+  type: 'test'
+  ...
+# Subtest: agreed reorg rolls back orphaned fills and replays
+ok 35 - agreed reorg rolls back orphaned fills and replays
+  ---
+  duration_ms: 15.42338
+  type: 'test'
+  ...
+# Subtest: reorg deeper than configured limit refuses
+ok 36 - reorg deeper than configured limit refuses
+  ---
+  duration_ms: 7.917199
+  type: 'test'
+  ...
+# Subtest: atomic stored progress, restart, stale cache invalidation on outage
+ok 37 - atomic stored progress, restart, stale cache invalidation on outage
+  ---
+  duration_ms: 168.940418
+  type: 'test'
+  ...
+# Subtest: checksum corruption fails closed
+ok 38 - checksum corruption fails closed
+  ---
+  duration_ms: 58.04694
+  type: 'test'
+  ...
+# Subtest: cache stale refusal and route never calls sources
+ok 39 - cache stale refusal and route never calls sources
+  ---
+  duration_ms: 4.465413
+  type: 'test'
+  ...
+# Subtest: Mainnet configuration rejected
+ok 40 - Mainnet configuration rejected
+  ---
+  duration_ms: 0.367954
+  type: 'test'
+  ...
+# Subtest: duplicate canonical transaction position refused
+ok 41 - duplicate canonical transaction position refused
+  ---
+  duration_ms: 0.387663
+  type: 'test'
+  ...
+# Subtest: conflicting roots at same block index are rejected
+ok 42 - conflicting roots at same block index are rejected
+  ---
+  duration_ms: 2.586274
+  type: 'test'
+  ...
+# Subtest: canonical source pins exact, immutable, no production opt-in
+ok 43 - canonical source pins exact, immutable, no production opt-in
+  ---
+  duration_ms: 17.653969
+  type: 'test'
+  ...
+# Subtest: two fresh nodes corroborate common checkpoint; third lagging rejected
+ok 44 - two fresh nodes corroborate common checkpoint; third lagging rejected
+  ---
+  duration_ms: 13.654367
+  type: 'test'
+  ...
+# Subtest: all nodes stale and one available cannot become healthy
+ok 45 - all nodes stale and one available cannot become healthy
+  ---
+  duration_ms: 2.851102
+  type: 'test'
+  ...
+# Subtest: both stuck below durable high-water rejected
+ok 46 - both stuck below durable high-water rejected
+  ---
+  duration_ms: 3.379777
+  type: 'test'
+  ...
+# Subtest: genesis mismatch, future timestamp and malformed height rejected
+ok 47 - genesis mismatch, future timestamp and malformed height rejected
+  ---
+  duration_ms: 6.168377
+  type: 'test'
+  ...
+# Subtest: equal heights not sufficient when common block evidence differs
+ok 48 - equal heights not sufficient when common block evidence differs
+  ---
+  duration_ms: 1.400498
+  type: 'test'
+  ...
+# Subtest: historical target must match conservative confirmation floor
+ok 49 - historical target must match conservative confirmation floor
+  ---
+  duration_ms: 0.258248
+  type: 'test'
+  ...
+# Subtest: same hostname on another port, actual network host and bad pins refused
+ok 50 - same hostname on another port, actual network host and bad pins refused
+  ---
+  duration_ms: 9.262175
+  type: 'test'
+  ...
+# Subtest: mandatory bounded query and gap declaration never advance cursor
+ok 51 - mandatory bounded query and gap declaration never advance cursor
+  ---
+  duration_ms: 4.704602
+  type: 'test'
+  ...
+# Subtest: recent query after current cursor and tiny tip never uses zero or unbounded query
+ok 52 - recent query after current cursor and tiny tip never uses zero or unbounded query
+  ---
+  duration_ms: 4.215116
+  type: 'test'
+  ...
+# Subtest: degraded sources, invalid lookback and missing cursor cannot plan query
+ok 53 - degraded sources, invalid lookback and missing cursor cannot plan query
+  ---
+  duration_ms: 27.82373
+  type: 'test'
+  ...
+# Subtest: signed fixture envelope roundtrip authenticates publication
+ok 54 - signed fixture envelope roundtrip authenticates publication
+  ---
+  duration_ms: 110.942024
+  type: 'test'
+  ...
+# Subtest: wrong public key, wrong scope, modified payload and old checksum rejected
+ok 55 - wrong public key, wrong scope, modified payload and old checksum rejected
+  ---
+  duration_ms: 39.248123
+  type: 'test'
+  ...
+# Subtest: signature does not bypass expiry or fixture-only publication restriction
+ok 56 - signature does not bypass expiry or fixture-only publication restriction
+  ---
+  duration_ms: 17.692627
+  type: 'test'
+  ...
+# Subtest: dedicated signed worker GET-only, cache-only, exact key, fail closed
+ok 57 - dedicated signed worker GET-only, cache-only, exact key, fail closed
+  ---
+  duration_ms: 54.233269
+  type: 'test'
+  ...
+# Subtest: exact volume in both currencies and latest price
+ok 58 - exact volume in both currencies and latest price
+  ---
+  duration_ms: 5.885019
+  type: 'test'
+  ...
+# Subtest: identical fills deduplicated
+ok 59 - identical fills deduplicated
+  ---
+  duration_ms: 0.563319
+  type: 'test'
+  ...
+# Subtest: conflicting duplicate rejected
+ok 60 - conflicting duplicate rejected
+  ---
+  duration_ms: 0.71735
+  type: 'test'
+  ...
+# Subtest: unverified fill rejected
+ok 61 - unverified fill rejected
+  ---
+  duration_ms: 0.188965
+  type: 'test'
+  ...
+# Subtest: exact half-open rolling window boundary
+ok 62 - exact half-open rolling window boundary
+  ---
+  duration_ms: 0.347253
+  type: 'test'
+  ...
+# Subtest: stale and incomplete data fail closed
+ok 63 - stale and incomplete data fail closed
+  ---
+  duration_ms: 0.229746
+  type: 'test'
+  ...
+# Subtest: Mainnet and implicit fixture publishing disallowed
+ok 64 - Mainnet and implicit fixture publishing disallowed
+  ---
+  duration_ms: 0.224528
+  type: 'test'
+  ...
+# Subtest: no fabricated price when empty
+ok 65 - no fabricated price when empty
+  ---
+  duration_ms: 0.413322
+  type: 'test'
+  ...
+# Subtest: confirmed-only book and sorted aggregated levels
+ok 66 - confirmed-only book and sorted aggregated levels
+  ---
+  duration_ms: 1.185916
+  type: 'test'
+  ...
+# Subtest: read-only routes, invalid pair, expiry, limit
+ok 67 - read-only routes, invalid pair, expiry, limit
+  ---
+  duration_ms: 1.239546
+  type: 'test'
+  ...
+# Subtest: invalid decimal, timestamps and unexpected synthetic pair refused
+ok 68 - invalid decimal, timestamps and unexpected synthetic pair refused
+  ---
+  duration_ms: 0.421375
+  type: 'test'
+  ...
+# Subtest: standalone package is private and has no deployment script
+ok 69 - standalone package is private and has no deployment script
+  ---
+  duration_ms: 3.186587
+  type: 'test'
+  ...
+# Subtest: default fetch is unavailable in the offline test process
+ok 70 - default fetch is unavailable in the offline test process
+  ---
+  duration_ms: 0.51815
+  type: 'test'
+  ...
+# Subtest: production pins cannot enable the reference collector
+ok 71 - production pins cannot enable the reference collector
+  ---
+  duration_ms: 0.642928
+  type: 'test'
+  ...
+# Subtest: there is no active Wrangler config; the example remains fixture-only
+ok 72 - there is no active Wrangler config; the example remains fixture-only
+  ---
+  duration_ms: 0.601265
+  type: 'test'
+  ...
+# Subtest: REST adapter decodes headers, paginated roots and aggregate children
+ok 73 - REST adapter decodes headers, paginated roots and aggregate children
+  ---
+  duration_ms: 135.700363
+  type: 'test'
+  ...
+# Subtest: full dual REST fixture to index to cache, no live request
+ok 74 - full dual REST fixture to index to cache, no live request
+  ---
+  duration_ms: 224.121968
+  type: 'test'
+  ...
+# Subtest: count mismatch and wrong network fail closed
+ok 75 - count mismatch and wrong network fail closed
+  ---
+  duration_ms: 10.325065
+  type: 'test'
+  ...
+# Subtest: wrong genesis hash rejected
+ok 76 - wrong genesis hash rejected
+  ---
+  duration_ms: 3.171195
+  type: 'test'
+  ...
+# Subtest: missing aggregate child rejected using declared count
+ok 77 - missing aggregate child rejected using declared count
+  ---
+  duration_ms: 1.287879
+  type: 'test'
+  ...
+# Subtest: root-count-only aggregates blocked
+ok 78 - root-count-only aggregates blocked
+  ---
+  duration_ms: 5.063142
+  type: 'test'
+  ...
+# Subtest: wrong aggregate identity rejected
+ok 79 - wrong aggregate identity rejected
+  ---
+  duration_ms: 20.940076
+  type: 'test'
+  ...
+# Subtest: explicit terminal page required; pagination bound fail closed
+ok 80 - explicit terminal page required; pagination bound fail closed
+  ---
+  duration_ms: 2.100022
+  type: 'test'
+  ...
+# Subtest: missing root index rejected
+ok 81 - missing root index rejected
+  ---
+  duration_ms: 1.082109
+  type: 'test'
+  ...
+# Subtest: bounded read budget, URL and path validation
+ok 82 - bounded read budget, URL and path validation
+  ---
+  duration_ms: 3.208261
+  type: 'test'
+  ...
+# Subtest: timeout even if injected transport ignores abort
+ok 83 - timeout even if injected transport ignores abort
+  ---
+  duration_ms: 23.415112
+  type: 'test'
+  ...
+# Subtest: HTTP error and oversized streamed response rejected
+ok 84 - HTTP error and oversized streamed response rejected
+  ---
+  duration_ms: 5.644738
+  type: 'test'
+  ...
+# Subtest: worker cache miss and mutation fail closed
+ok 85 - worker cache miss and mutation fail closed
+  ---
+  duration_ms: 6.37674
+  type: 'test'
+  ...
+# Subtest: worker rejects stale, corrupt or Mainnet snapshot
+ok 86 - worker rejects stale, corrupt or Mainnet snapshot
+  ---
+  duration_ms: 24.120699
+  type: 'test'
+  ...
+# Subtest: block header change mid-pagination refuses checkpoint
+ok 87 - block header change mid-pagination refuses checkpoint
+  ---
+  duration_ms: 13.000907
+  type: 'test'
+  ...
+# Subtest: repeated pagination cursor cannot silently skip data
+ok 88 - repeated pagination cursor cannot silently skip data
+  ---
+  duration_ms: 11.897953
+  type: 'test'
+  ...
+# Subtest: missing confirmed book provider refuses publishing
+ok 89 - missing confirmed book provider refuses publishing
+  ---
+  duration_ms: 5.434942
+  type: 'test'
+  ...
+# Subtest: SDK envelope reads all 11 roots across two pages
+ok 90 - SDK envelope reads all 11 roots across two pages
+  ---
+  duration_ms: 89.532036
+  type: 'test'
+  ...
+# Subtest: SDK page totals cannot change
+ok 91 - SDK page totals cannot change
+  ---
+  duration_ms: 25.487297
+  type: 'test'
+  ...
+# Subtest: SDK missing row cannot create complete checkpoint
+ok 92 - SDK missing row cannot create complete checkpoint
+  ---
+  duration_ms: 13.505001
+  type: 'test'
+  ...
+# Subtest: SDK duplicate root rejected across pages
+ok 93 - SDK duplicate root rejected across pages
+  ---
+  duration_ms: 5.610887
+  type: 'test'
+  ...
+# Subtest: SDK wrong page ordinal rejected
+ok 94 - SDK wrong page ordinal rejected
+  ---
+  duration_ms: 5.345208
+  type: 'test'
+  ...
+# Subtest: SDK page budget blocks incomplete scan
+ok 95 - SDK page budget blocks incomplete scan
+  ---
+  duration_ms: 3.751388
+  type: 'test'
+  ...
+# Subtest: SDK empty block recognized only with matching count
+ok 96 - SDK empty block recognized only with matching count
+  ---
+  duration_ms: 6.750122
+  type: 'test'
+  ...
+# Subtest: both aggregate complete types and bonded types decode only complete confirmed blocks
+ok 97 - both aggregate complete types and bonded types decode only complete confirmed blocks
+  ---
+  duration_ms: 13.772504
+  type: 'test'
+  ...
+# Subtest: root-only count does not establish aggregate completeness
+ok 98 - root-only count does not establish aggregate completeness
+  ---
+  duration_ms: 12.390454
+  type: 'test'
+  ...
+# Subtest: SDK dual-source pagination integrates with existing coverage and market volumes
+ok 99 - SDK dual-source pagination integrates with existing coverage and market volumes
+  ---
+  duration_ms: 41.012003
+  type: 'test'
+  ...
+# Subtest: fixture SDK source refuses a real origin
+ok 100 - fixture SDK source refuses a real origin
+  ---
+  duration_ms: 1.756925
+  type: 'test'
+  ...
+# Subtest: metadata verifies exact pinned assets and decimals; supply is not circulation
+ok 101 - metadata verifies exact pinned assets and decimals; supply is not circulation
+  ---
+  duration_ms: 2.350579
+  type: 'test'
+  ...
+# Subtest: metadata rejects wrong decimals and duplicate or foreign asset
+ok 102 - metadata rejects wrong decimals and duplicate or foreign asset
+  ---
+  duration_ms: 1.372396
+  type: 'test'
+  ...
+# Subtest: metadata uses exact uint64 and refuses unsigned non-fixture claims
+ok 103 - metadata uses exact uint64 and refuses unsigned non-fixture claims
+  ---
+  duration_ms: 1.721662
+  type: 'test'
+  ...
+# Subtest: new-block hints coalesce and cannot advance coverage
+ok 104 - new-block hints coalesce and cannot advance coverage
+  ---
+  duration_ms: 0.43832
+  type: 'test'
+  ...
+# Subtest: ordinary trades, adds, cancels and transfers remain distinct
+ok 105 - ordinary trades, adds, cancels and transfers remain distinct
+  ---
+  duration_ms: 0.600103
+  type: 'test'
+  ...
+# Subtest: SDK envelope persists through SQLite reopen and invalidates publication on incomplete refresh
+ok 106 - SDK envelope persists through SQLite reopen and invalidates publication on incomplete refresh
+  ---
+  duration_ms: 103.227155
+  type: 'test'
+  ...
+# Subtest: SQLite persists bounded catch-up and survives process-style reopen
+ok 107 - SQLite persists bounded catch-up and survives process-style reopen
+  ---
+  duration_ms: 33.351601
+  type: 'test'
+  ...
+# Subtest: indexed snapshot equals reference and no duplicate on repeat cycle
+ok 108 - indexed snapshot equals reference and no duplicate on repeat cycle
+  ---
+  duration_ms: 12.753291
+  type: 'test'
+  ...
+# Subtest: agreed reorg atomically removes orphaned fills and roots
+ok 109 - agreed reorg atomically removes orphaned fills and roots
+  ---
+  duration_ms: 21.689843
+  type: 'test'
+  ...
+# Subtest: mid-cycle disagreement rolls whole write batch back
+ok 110 - mid-cycle disagreement rolls whole write batch back
+  ---
+  duration_ms: 7.993214
+  type: 'test'
+  ...
+# Subtest: failed refresh invalidates prior publication without changing durable progress
+ok 111 - failed refresh invalidates prior publication without changing durable progress
+  ---
+  duration_ms: 9.641505
+  type: 'test'
+  ...
+# Subtest: excessive reorg rolls back attempted deletions
+ok 112 - excessive reorg rolls back attempted deletions
+  ---
+  duration_ms: 8.078142
+  type: 'test'
+  ...
+# Subtest: duplicate transaction root across blocks refused
+ok 113 - duplicate transaction root across blocks refused
+  ---
+  duration_ms: 4.899256
+  type: 'test'
+  ...
+# Subtest: insufficient coverage and expired snapshots remain unavailable
+ok 114 - insufficient coverage and expired snapshots remain unavailable
+  ---
+  duration_ms: 5.53282
+  type: 'test'
+  ...
+# Subtest: rolling window excludes boundary while quiet market retains last trade
+ok 115 - rolling window excludes boundary while quiet market retains last trade
+  ---
+  duration_ms: 4.847298
+  type: 'test'
+  ...
+# Subtest: wrong config, same host, Mainnet and overlapping writer refused
+ok 116 - wrong config, same host, Mainnet and overlapping writer refused
+  ---
+  duration_ms: 10.579828
+  type: 'test'
+  ...
+# Subtest: configuration reconciles canonical ordering and returns copy
+ok 117 - configuration reconciles canonical ordering and returns copy
+  ---
+  duration_ms: 1.450344
+  type: 'test'
+  ...
+# Subtest: historical cache never assumes validity at future height or reorged hash
+ok 118 - historical cache never assumes validity at future height or reorged hash
+  ---
+  duration_ms: 0.259931
+  type: 'test'
+  ...
+# Subtest: distinct source identity, actual mismatched config and malformed fields rejected
+ok 119 - distinct source identity, actual mismatched config and malformed fields rejected
+  ---
+  duration_ms: 0.951453
+  type: 'test'
+  ...
+# Subtest: config change at later height can be independently established; bounded cache
+ok 120 - config change at later height can be independently established; bounded cache
+  ---
+  duration_ms: 0.333012
+  type: 'test'
+  ...
+# Subtest: contradictory config evidence at same checkpoint is refused
+ok 121 - contradictory config evidence at same checkpoint is refused
+  ---
+  duration_ms: 0.293652
+  type: 'test'
+  ...
+1..121
+# tests 121
+# suites 0
+# pass 121
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1218.157911

@@ -1,0 +1,133 @@
+SIRIUS DEX | COINMARKETCAP API
+Developer installation, testing and integration runbook
+29 December 2026 | Standalone reference package v0.7.2
+
+PHASE 1 — INSTALL THE API (AVAILABLE NOW)
+
+1. Establish the boundary
+Install on a developer PC or a separate development machine, not on the ThinkPad DEX host. The released DEX, wallet, bridge, signers and Watchtower remain frozen. No new SuperContract calls or transaction signing. Do not copy wallet keys, bridge credentials, or live RPC secrets into this package.
+
+The package is a fixture-only reference: it cannot yet consume live Mainnet data. Production connection is Phase 3, not a configuration switch. There is no active Wrangler config. The wrangler.fixture.example.toml is intentionally non-deployable.
+
+2. Extract the package
+Download Sirius_CMC_API_Standalone_v0.7.2.zip. On Linux/macOS, from the download directory:
+
+    mkdir -p sirius-cmc-development
+    unzip Sirius_CMC_API_Standalone_v0.7.2.zip -d sirius-cmc-development
+    cd sirius-cmc-development/sirius-cmc-api
+    node --version
+    npm --version
+    npm test
+
+Node.js >=22.13 is required; Node 24.24.0 was used for verification. No third-party npm dependencies are required for these tests; no npm install is necessary. Use a fresh directory.
+
+Expected: 121 tests, 121 pass, 0 fail. Do not proceed if any test fails. The suite uses synthetic local inputs, not live blockchain endpoints.
+
+3. Create and use a NEW standalone GitHub repository
+Developer Option A (selected on 29 December 2026) means a new repository named sirius-cmc-api, NOT the earlier cached DEX adapter concept. The independent indexer remains the chosen architecture. Do not fork or add a PR to sirius-clob-backend.
+
+Create a blank private repository named sirius-cmc-api in your own organization or GitHub account. Do not initialize it with another README, license or gitignore. From the extracted sirius-cmc-api root, inspect the package, then use GitHub's new-repository instructions to initialize and push it to that NEW repository only. Verify the destination is correct before pushing. If a licensing decision is needed, obtain the owner's approval before making it public. Do not commit any capture credentials, real data or local databases. No repository was created or pushed by this handoff.
+
+Included .github/workflows/offline-validation.yml runs only the fixture verification on pushes/PRs with read-only repository permissions. No deploy job, environment or Cloudflare token is included. No install or deployment action in the frozen DEX CI is necessary. A new Cloudflare project is deferred until the production gate passes. Verify the GitHub Actions run on the new repository; it has not yet been run there.
+
+One-command verification (from this repo root):
+    npm run verify:offline -- verification-first
+The results directory must not already exist. It contains test-run.txt, reader-results.json, sqlite-results.txt and verification-summary.json. The default global fetch guard blocks accidental HTTP fetch during testing; it is not an OS-level network sandbox. Run on a network-isolated developer machine where feasible.
+
+Architecture for the eventual production service:
+Sirius L1 confirmed trades -> independent collector/index -> validated snapshots -> isolated Cloudflare read-only Worker -> CoinMarketCap.
+The collector reads chain data, not the private DEX trading API. A CMC read never invokes the collector, ThinkPad, signing, or chain execution.
+
+PASS CHECK: package extracted; 121/121 tests; no live credentials or endpoints configured; no production files changed.
+
+----------------------------------------------------------------
+PHASE 2 — TEST WITHOUT REAL MONEY (AVAILABLE NOW)
+
+4. Simulate CoinMarketCap reading the API
+From the standalone sirius-cmc-api/ root:
+
+    node --import ./offline-guard.mjs demo-cmc-reader.mjs > cmc-demo.json
+
+Open cmc-demo.json. This tests the signed cache reader entirely in-process: eight HTTP 200 response objects, no sockets or actual CMC requests. The temporary data-signing key is unrelated to any wallet. The fixture flag and TESTNET2-FIXTURE response header must remain present.
+
+5. Test durable indexing and recovery
+
+    node --import ./offline-guard.mjs demo-sqlite.mjs --demo demo-sqlite-fresh
+
+Use a previously nonexistent directory name on each run. Expected: CATCHING_UP at height 102, then READY_FIXTURE at 105; storage reports 6 blocks, 4 fills, 3 roots and integrity "ok". The response status is 200. All heights and amounts are synthetic.
+
+6. Optional local browser/curl demonstration
+Terminal A, from the same package directory:
+
+    node --import ./offline-guard.mjs demo.mjs --demo demo-http-fresh
+    node --import ./offline-guard.mjs serve-cache.mjs --demo demo-http-fresh
+
+Terminal B (local machine only):
+
+    curl -i http://127.0.0.1:8932/health
+    curl -i http://127.0.0.1:8932/summary
+    curl -i http://127.0.0.1:8932/pairs
+    curl -i http://127.0.0.1:8932/ticker
+    curl -i 'http://127.0.0.1:8932/orderbook?ticker_id=XPX_USDT'
+    curl -i 'http://127.0.0.1:8932/trades?ticker_id=XPX_BNB'
+
+The local HTTP server reads a fixture file and listens only on 127.0.0.1. It is not the signed Cloudflare reader; step 4 tests that reader. Stop it with Ctrl+C. Fixtures expire quickly (120 seconds from as-of in the supplied example); regenerate with a new directory if the API returns 503. Do not expose port 8932 through a tunnel.
+
+Expected synthetic summary: XPX_USDT base volume 1300, quote volume 0.132; XPX_BNB base volume 1000, quote volume 0.0001. These are illustrative only. Never submit them to CMC. BNB_USDT is intentionally absent.
+
+PASS CHECK: 8/8 reader responses, durable fixture integrity ok, no real transactions or deposits. Automated tests cover invalid/expired cache, duplicate trades and inconsistent statistics. Record results with the package version.
+
+----------------------------------------------------------------
+PHASE 3 — CONNECT TO REAL DEX DATA (DEVELOPMENT REQUIRED)
+
+7. Request evidence before implementing a production adapter
+The DEX operator should provide sanitized, authorized Testnet 2 JSON captures: genesis/height/header, every transaction page for a multi-page block, empty block, confirmed fills and partial fills, aggregate children, actual receipts, matching historical order book, asset metadata and finality/config at height. Include add/cancel examples and a two-hop execution. Preserve public identifiers required for reconciliation; never include private keys or access tokens.
+
+8. Confirm the Mainnet reference configuration
+Developer-supplied values (not independently live-verified here):
+XPX: 402B2F579FAEBC59
+wUSDT: 1F860AF8E86E6BB0
+wBNB: 29359BDADDA3F2FD
+All three: six decimals; network byte 184; generation hash recorded in mainnet-pins.mjs. Validate these against authorized evidence before enabling a real network. No production activation flag exists yet.
+
+9. Implement the collector on separate hosting
+Use sdk-fixture-source.mjs / rest-source.mjs as reference only; both accept synthetic sources. Create a separately reviewed production adapter. Independently validate canonical network, fresh tip headers, two genuinely independent sources and finality. Use bounded height ranges and pagination; never advance the durable checkpoint across missing pages, disagreements or incomplete aggregates. Store actual fills and book state in SQLite, resume after restart, and reconcile reorganizations. Avoid unbounded full-chain scans. Apply provider quotas, timeouts, backoff and an explicit resource budget.
+
+Use exact integer base/quote amounts. Count confirmed executed fills only, not orders, bridge transfers or fees. Verify the actual fill economics against receipts, and exclude routed BNB/USDT until attribution and double-count policy are validated. Agree with CMC whether bridged assets map to canonical USDT/BNB or distinct identifiers. Preserve last traded price; no trades must not imply a made-up price. Distinguish stale/unavailable data from genuine zero volume.
+
+10. Build and approve production publication
+Create a real-data schema, authenticated publisher, separate production key/namespace and independently deployed read-only Worker. Never reuse fixture trust anchors. Cache writer credentials stay on the separate publisher; the reader has no wallet or trading permissions. Readers verify sequence, network, schema, expiry and provenance. Implement revocation and monotonic version control: ordinary Workers KV is eventually consistent, so it alone is insufficient for immediate invalidation. Evaluate a strongly consistent control plane or suitable alternative. Fail closed if data cannot be trusted. Test outage/recovery, stale cache, reorgs and rate limits on isolated staging.
+
+PASS CHECK: signed production integration review, real-data reconciliation, source and storage recovery tests, no requests from CMC to ThinkPad, and no core DEX changes. Until then, NO-GO for production publishing.
+
+----------------------------------------------------------------
+PHASE 4 — CONNECT THE API TO COINMARKETCAP (AFTER APPROVAL)
+
+11. Agree on the listing contract and endpoint schema
+Review CoinMarketCap's current listing criteria and its linked ideal API sample. Confirm supported chain/DEX route, exact path names, JSON envelope, decimal representation, timestamps, pair/asset identifiers and market type, before creating the final adapter. The current fixture endpoints are candidates, not an accepted CMC contract.
+
+Proposed public API, after authorized production deployment:
+GET https://market-data.<exchange-domain>/pairs
+GET https://market-data.<exchange-domain>/summary
+GET https://market-data.<exchange-domain>/ticker
+GET https://market-data.<exchange-domain>/orderbook?ticker_id=XPX_USDT
+GET https://market-data.<exchange-domain>/trades?ticker_id=XPX_USDT
+GET https://market-data.<exchange-domain>/health
+
+The final reader should be public HTTPS, read-only, cached, with no login required for market information. Use rate limits, monitoring and separate status alarms; do not expose admin, signer, DB or trading endpoints. Configure a separate Worker and domain only after approval. Do not run deployment commands against the fixture project.
+
+12. Verify public data before submitting
+Compare prices, rolling 24-hour base/quote volume, trade timestamps, depth and market identity with actual confirmed trades and the public DEX UI. Ensure incomplete history cannot report false zero volume. Run staged restart, outage, freshness and crawler load tests. Check CMC's numerical and naming contract with the listing team. Publish public direct pair links and an asset/status page. Store the release IDs and verification evidence.
+
+13. Submit through the official CMC request form
+https://coinmarketcap.com/request/
+Choose "Add exchange" for a new tracked exchange; use "Add market/pair" as applicable when the exchange is already listed. Provide the public exchange URL, API documentation, stable endpoint URLs, asset IDs, chain/explorer references, representative's contact and genuine trading evidence. CMC's guidelines include a functional site aligned with its feed, public market/orderbook access, and generally at least 60 days of operation for a tracked exchange. A listing is not guaranteed. DEXScan chain support is a separate route; Sirius support is not confirmed.
+
+CMC pulls market data from the approved feed; no CMC Pro API key is normally needed simply to publish a public feed. Do not submit synthetic fixtures, invent volume, or assume automatic listing.
+
+OFFICIAL REFERENCES (reviewed 29 December 2026)
+https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria/
+https://support.coinmarketcap.com/hc/en-us/articles/360018997951-Link-to-Request-Form
+https://developers.cloudflare.com/workers/platform/storage-options/
+
+FINAL: Phases 1-2 GO for offline testing. Phases 3-4 are gated implementation and approval work, not executable production instructions yet. This runbook is separate from the DEX launch and does not change its audit verdict.

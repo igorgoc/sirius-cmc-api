@@ -1,0 +1,55 @@
+SIRIUS DEX | COINMARKETCAP MARKET-DATA SERVICE
+Architecture and repository decision | v0.7.2 | 29 December 2026
+
+DECISION: DEVELOPER OPTION A - SEPARATE GITHUB REPOSITORY
+The developer's recent Option A is a repository choice: create a new
+sirius-cmc-api repository. It is not the earlier architecture Option A
+(cached adapter using the trading backend). Keep the independent indexer,
+originally named architecture Option B. A fork/draft PR is not required.
+
+Target service architecture (production integration not complete):
+Sirius Chain independent HTTPS nodes
+  -> separately hosted read-only collector and durable verified index
+  -> validated, authenticated market snapshots
+  -> isolated Cloudflare read-only market-data service
+  -> CoinMarketCap, after feed validation and listing approval
+
+The DEX is a separate system; no private trading API is called by CMC.
+No new SuperContract executions, transaction signing, wallet access
+or ThinkPad workload is required by this design. Independent chain
+nodes and separate hosting still have resource costs and limits.
+
+REPOSITORY OWNERSHIP AND OPERATIONS
+Repository: sirius-cmc-api (new, initially private; actual owner TBD).
+Source, tests, documentation and CI belong entirely in that repository.
+CI uses Node 24.24.0, checkout and setup-node, then one offline command.
+The workflow is not a network sandbox; tests use synthetic sources with
+a global fetch guard. No deployment workflow or Cloudflare credential.
+Production Worker, data store, service identity, alerts and domains must
+be separate from the DEX/bridge Watchtower; never reuse their secrets.
+
+RELEASE BOUNDARIES
+Frozen DEX backend rc-16.7:
+ed7102402174a46883578aae990122a117d0ab0a
+Frozen frontend rc-15.2:
+b0c48eae167f16d409d8959214a7798b2ccb2e2d
+Do not merge, fork, patch or deploy these repositories for CMC work.
+DEX Stage 0.4 and Gates D.1-D.3 remain independent launch prerequisites.
+CMC development can progress offline without waiting for Gate E.
+
+DELIVERY AND PUBLICATION GATES
+1. Create private standalone repo; run 121 tests + eight reader responses.
+2. Obtain authorized sanitized Testnet captures to verify the data contract.
+3. Separately implement and review the actual collector, canonical book
+   reconstruction, finality and verified durable indexing.
+4. Implement authenticated, revocable real-data publication with isolated
+   Cloudflare infrastructure. Test staging, recovery and budgets.
+5. Confirm XPX/wUSDT/wBNB identities with CMC and validate the API contract.
+   Do not report two-hop BNB/USDT until accurate attribution is agreed.
+6. Only approved genuine Mainnet statistics may be published. Never submit
+   test fixtures to CMC. Tracked listing/DEXScan support is not guaranteed.
+
+CURRENT STATUS
+GO: offline repository import, development and synthetic tests.
+NO-GO: production market-data publishing or official CMC submission.
+No repository, Cloudflare project or chain access was created by this work.

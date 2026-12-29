@@ -1,0 +1,24 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+demo-*/
+verification-*/
+local-evidence/
+test-run.txt
+reader-results.json
+sqlite-results.txt
+# Bundled synthetic release evidence is deliberately tracked.
+!docs/verification/test-run.txt
+!docs/verification/reader-results.json
+!docs/verification/sqlite-results.txt

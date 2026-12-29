@@ -1,0 +1,173 @@
+SIRIUS DEX MARKET DATA - OPTION B
+Independent indexer reference implementation v0.2
+Developer handoff | 28 December 2026
+
+STATUS
+Working offline reference implementation with 32 passing synthetic tests
+(21 indexer/operations tests and 11 market-data tests). The package is not
+a production indexer. It does not retrieve live Sirius RPC data, is not
+deployed to Cloudflare and does not qualify as a CMC integration yet.
+It deliberately rejects Mainnet configuration and uses fake Testnet 2
+identities, block data, mosaic IDs, and a synthetic archive interface.
+
+OBJECTIVE
+Build a public read-only market-data service separate from the DEX, ThinkPad,
+bridge, isolated signers, wallet, and Watchtower. An independently hosted
+collector reads trusted Sirius nodes on a schedule, maintains its own history,
+and exports immutable, validated snapshots. Later, Cloudflare only serves
+cached snapshots. A public cache miss must never call back into the DEX,
+ThinkPad, Sirius node or transaction service. No keys or signing are used.
+This is the recommended Option B design; Option A is not required.
+
+ARCHITECTURE
+  Independent read-only Sirius node A / node B (future live adapter)
+                 |
+           Normalized complete block views
+                 |
+      Bounded dual-source reconciliation and index (implemented)
+                 |
+      Atomic checksummed checkpoint + snapshot (implemented)
+                 |
+      Read-only cache HTTP interface (loopback fixture implemented)
+                 |
+      Cloudflare + CoinMarketCap / other consumers (future)
+
+FILES
+ indexer.mjs         Reconciliation, normalized chain/fill parsing, cursor,
+                     bounded catch-up, reorg rollback, snapshot generation.
+ archive-source.mjs  Two independent file archives (synthetic only).
+ storage.mjs         Single-writer lock, atomic local state and snapshot,
+                     checksums, invalidate cached snapshot at cycle start.
+ market-data.mjs     Exact BigInt volume and price calculations, pure API routes.
+ demo.mjs            Generate synthetic archives, repeat bounded cycles.
+ run-archive.mjs     One offline cycle with existing archive files.
+ serve-cache.mjs     Loopback-only local HTTP fixture viewer.
+ fixtures.mjs       Explicit synthetic chain/block/offer/book fixtures.
+ market-fixture.mjs  Prior v0.1 market-data test fixtures.
+ test-indexer.mjs    21 indexer and operations tests.
+ test-market-data.mjs 11 data and API tests.
+ test-results.txt   Execution result of all 32 tests.
+ demo-output.txt    Example results, NOT real exchange market data.
+
+QUICK START (Node.js 20+; tested on 24.24.0; no npm dependencies)
+ Unzip and cd into sirius-market-indexer-v0.2
+ npm test
+ node demo.mjs --demo demo-state
+ node serve-cache.mjs --demo demo-state
+
+Open http://127.0.0.1:8932/summary if running locally. The HTTP demo server
+binds only loopback; the snapshot expires quickly after creation (120s from
+the finalized block timestamp). Restart with a fresh demo directory if stale.
+No RPC or upstream requests are made. The HTTP wrapper was not live-tested
+in this review; the pure route handlers and fixtures were tested offline.
+
+One bounded cycle on existing file archives:
+ node run-archive.mjs demo-state/config.json demo-state/archive-1.json \
+   demo-state/archive-2.json demo-state <fixture-tip-timestamp-in-ms>
+Use the timestampMs field in archive-1.json tip as the demo clock. The
+run-archive command persists verified progress and only publishes a snapshot
+when the finalized target has complete coverage and both books agree.
+
+API (prototype, not certified CMC contract)
+ GET /summary, /ticker
+ GET /pairs
+ GET /orderbook?ticker_id=XPX_USDT&limit=20
+ GET /trades?ticker_id=XPX_USDT&limit=50
+ GET /health
+All successful responses are labelled TESTNET2-FIXTURE. Cache miss or stale
+data returns 503; no request is forwarded to a node or DEX.
+
+NORMALIZED SOURCE CONTRACT
+See fixtures.mjs. Each source implements:
+  tip() -> {height, timestampMs, networkType, generationHash}
+  block(height) -> {height, hash, parentHash, timestampMs, complete,
+                   transactions:[...]}
+  orderbooks(height) -> {height, blockHash, confirmedOnly, pairs}
+Transactions require rootHash, transactionIndex, innerIndex (null if direct),
+type, confirmed, offers. Each offer in type 16989 requires mosaicId,
+cost (XPX atomic), mosaicAmount (quote atomic), type (0/1). Only complete
+confirmed blocks are accepted. Producer must flatten successful aggregate
+inner transactions with exact root, inner and offer ordinals. The prototype
+accepts canonical uint64 decimal strings or [low32,high32] tuples and 16-hex
+mosaic IDs. It uses six fractional decimals for both trade quantities in
+the fixture, and book prices support 24 fractional decimals.
+
+Relevant pinned native DEX source uses type 16989 executed offers:
+dashboard/native_l1_exchange.js:2399-2446 at RC-16.4
+https://github.com/igorgoc/sirius-clob-backend/blob/2aa88179fa0a2793ded0809a26ddd22d48b21e43/dashboard/native_l1_exchange.js#L2399-L2446
+The DEX amount mapping is XPX = cost, quote = mosaicAmount; taker buy for
+offer type 1, sell for 0. This source reference is not proof of actual node
+REST response schema or aggregate flattening. A real archive decoder still
+needs pinned SDK/test vectors and developer review.
+
+MARKET ACCOUNTING
+XPX_USDT and XPX_BNB: actual confirmed native fills, exact quantities and
+rolling 24h volumes. Last trade ordering uses block height, transaction
+index and composite inner/offer ordinal. The root + ordinal is preserved
+to deduplicate aggregates. Both direct legs of a successful routed execution
+may be visible in the underlying markets; no additional BNB_USDT synthetic
+volume is published. Resolve CMC's routing attribution policy and implement
+the synthetic market only after reconstructing the true parent route and
+ensuring totals are not double-counted. No invented USD values.
+No complete history => no published zero volume. No trade => null price.
+As-of time is the last verified finalized block, not a fabricated live timestamp.
+
+CHECKPOINT AND REORG
+The two archive hostnames must differ and their normalized block payloads
+must match. On disagreement or unavailable data, stop; no unverified cursor
+advance or snapshot. A bounded cycle processes sequential blocks from the
+exact pinned anchor, validates parent links and rechecks the checkpoint.
+If both sources agree a prior block changed, rolls back a bounded suffix
+and replays. A deep reorg fails closed. No view is published until the
+conservative finalized target is reached, the last block is fresh, at least
+24 hours of coverage exists, and both confirmed books agree at that height.
+Local checksum detects accidental state corruption, not hostile tampering.
+The single-writer JSON store is demonstration-grade (20,000 retained block
+limit); use SQLite/PostgreSQL with transactionality, indexed fills, durable
+checkpoint, retention, recovery backup and efficient incremental queries
+for production. Recover a stale writer.lock only after ensuring no writer
+is active. The archive class does not prove actual provider independence:
+two synthetic source labels are not independent on-chain evidence.
+
+PRODUCTION WORK REMAINING (do not deploy this demo)
+1. Agree source/asset manifest: exact network generation hash, XPX and bridge
+   mosaic IDs, actual divisibility, issuer/alias and market identities,
+   finalized chain anchor and accepted finality/reorg policy. Keep Testnet
+   and Mainnet configs strictly isolated. The demo manifest is FAKE.
+2. Implement real independent Sirius read-only collector on another host.
+   Use bounded, paginated complete block retrieval; verify pinned network /
+   genesis / canonical block and transaction identities independently.
+   Derive timestamps from validated block time + correct epoch; flatten
+   aggregate fills using actual SDK/REST data. Require completeness evidence
+   for every block; never treat an empty response, partial page or timeout
+   as proof of no trades. Use independent providers rather than only
+   distinct hostnames; do not treat relative tip ranking as freshness.
+   Source-adapter validation must establish facts now represented by fixture
+   flags. Add strict budgets, concurrency limits, retries, rate limits and
+   no live requests during offline verification. Do not query ThinkPad.
+3. Build historical confirmed-only orderbook from canonical adds, cancels,
+   executions and expiries (or verified height-pinned node evidence). This
+   package checks agreement of fixture books; it does not reconstruct books.
+4. Production database and durable checkpoint migration, incremental
+   reconciliation and coverage/retention. Validate reorgs beyond expected
+   depth, crash between writes, storage exhaustion, and source disagreement.
+5. Cloudflare cache publication with immutable snapshot pointer, authenticated
+   producer only, separate Testnet/Mainnet namespaces, short freshness TTL,
+   strict 503 for stale/invalid data and read-only public paths. No public
+   fallback that calls origin or private services. Do not deploy fixture data.
+6. Confirm current CMC exact response schema, asset IDs, public market URLs,
+   whether native Sirius is eligible for DEXScan indexing, and its policy
+   for routed fills. CMC requirements include 60 days of operation, public
+   orderbook/pairs, consistent website/API data, and spot market type.
+   Listing is not guaranteed. Private solo operation should remain private.
+7. Perform separate release security and correctness review before limited
+   Testnet integration, then review again before Mainnet publication.
+
+References:
+https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria/
+https://github.com/igorgoc/sirius-clob-backend/blob/2aa88179fa0a2793ded0809a26ddd22d48b21e43/docs/API_AND_SDK_GUIDE.md
+
+No DEX repository modification or deployment; no live RPC or transactions.
+No ThinkPad or SuperContract load from this offline prototype. A genuinely
+independent production host and upstream nodes are required for zero added
+ThinkPad request load. Actual cloud/host costs and performance are unmeasured.
