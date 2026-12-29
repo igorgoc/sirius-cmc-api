@@ -67,7 +67,9 @@ function stats(db,h){
 export async function collectCycle({dir,config:raw,sources,now=Date.now()}){
  const c=config(raw);assert(isInt(now,1)&&Array.isArray(sources)&&sources.length===2&&hostname(sources[0].url)!==hostname(sources[1].url),'Two distinct source hostnames required');
  const pins=pinsFor(c.network);for(const s of sources)assert(s.pins?.genesis===pins.genesis&&s.pins.network===pins.network,'Source network mismatch');
- const identity=digest({network:c.network,anchorHeight:c.anchorHeight,anchorParentHash:c.anchorParentHash,confirmations:c.confirmations,sourceHosts:sources.map(s=>hostname(s.url)).sort()});
+ const experimental=sources.map(s=>s.experimentalEmptyHeaderOnly===true);
+ assert(experimental[0]===experimental[1],'Source empty-block policies differ');
+ const identity=digest({...(experimental[0]?{experimentalEmptyHeaderOnly:true}:{}),network:c.network,anchorHeight:c.anchorHeight,anchorParentHash:c.anchorParentHash,confirmations:c.confirmations,sourceHosts:sources.map(s=>hostname(s.url)).sort()});
  const db=open(dir);let tx=false,locked=false,initialized=false,rolledBack=0,added=0;
  try{
   db.exec('BEGIN IMMEDIATE');locked=true;tx=true;

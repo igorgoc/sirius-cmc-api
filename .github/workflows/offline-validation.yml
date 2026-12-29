@@ -16,5 +16,5 @@ jobs:
           node-version: '24.24.0'
       - name: Run baseline v0.7.2 offline verification (121 tests + reader + SQLite)
         run: npm run verify:offline -- verification-ci
-      - name: Run collector v0.8.1 offline test suite (43 tests)
-        run: node --import ./offline-guard.mjs --test collector/test-capture-decoder.mjs collector/test-collector.mjs collector/test-orderbook.mjs
+      - name: Run collector, staging & ops v0.8.3 offline test suite (76 tests)
+        run: node --import ./offline-guard.mjs --test collector/test-capture-decoder.mjs collector/test-collector.mjs collector/test-orderbook.mjs collector-next/test-next.mjs collector-ops/test-ops.mjs

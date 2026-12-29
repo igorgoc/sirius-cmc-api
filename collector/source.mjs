@@ -22,9 +22,10 @@ export function origin(v){
 export function hostname(v){return new URL(origin(v)).hostname.toLowerCase()}
 const pathAllowed=p=>/^\/(?:node\/info|chain\/height|block\/[1-9][0-9]*|mosaic\/[0-9A-F]{16}|exchange\/(?:buy|sell)\/[0-9A-F]{16}|transactions\/confirmed\/[0-9A-F]{64}|transactions\/confirmed\?height=[1-9][0-9]*&embedded=true&pageSize=(?:[1-9][0-9]|100)&pageNumber=[1-9][0-9]*&order=asc)$/.test(p);
 export class SiriusCollectorSource{
- constructor({url,network,fetchFn,maxRequests=400,timeoutMs=5000,maxBytes=4*1024*1024,maxPages=20,pageSize=100}){
+ constructor({url,network,fetchFn,maxRequests=400,timeoutMs=5000,maxBytes=4*1024*1024,maxPages=20,pageSize=100,experimentalEmptyHeaderOnly=false}){
   assert(typeof fetchFn==='function','Explicit transport required');this.url=origin(url);this.pins=pinsFor(network);
   assert(isInt(maxRequests,1,10000)&&isInt(timeoutMs,1,30000)&&isInt(maxBytes,1024,16*1024*1024)&&isInt(maxPages,1,1000)&&isInt(pageSize,10,100),'Invalid budget');
+  assert(typeof experimentalEmptyHeaderOnly==='boolean','Explicit boolean empty-block policy required');this.experimentalEmptyHeaderOnly=experimentalEmptyHeaderOnly;
   this.fetchFn=fetchFn;this.remaining=maxRequests;this.timeoutMs=timeoutMs;this.maxBytes=maxBytes;this.maxPages=maxPages;this.requests=0;this.pageSize=pageSize;
  }
  async get(p){
@@ -54,7 +55,17 @@ export class SiriusCollectorSource{
   return this.get('/exchange/'+side+'/'+this.pins.assets[asset]);
  }
  async block(height){
-  const before=await this.header(height),pages=[];
+  assert(isInt(height,1),'Invalid height');
+  const rawBefore=await this.get('/block/'+height),before=captureHeader(rawBefore,this.pins),pages=[];
+  assert(before.height===height,'Wrong requested height');
+  // Diagnostic experiment only: zero count AND zero committed transaction hash AND zero payload bytes.
+  // Nonempty or ambiguous blocks always take the full existing pagination path.
+  const emptyProof=raw=>raw?.meta?.numTransactions===0&&raw?.block?.blockTransactionsHash==='0'.repeat(64)&&raw?.block?.transactionPayloadSize===0;
+  if(this.experimentalEmptyHeaderOnly&&emptyProof(rawBefore)){
+   const rawAfter=await this.get('/block/'+height),after=captureHeader(rawAfter,this.pins);
+   assert(emptyProof(rawAfter)&&digest(before)===digest(after),'Empty header changed during read');
+   return {...before,rootHashes:[],decoded:[],contentHash:digest([])};
+  }
   let total=1;
   for(let n=1;n<=total;n++){
    assert(n<=this.maxPages,'Pagination budget exhausted');

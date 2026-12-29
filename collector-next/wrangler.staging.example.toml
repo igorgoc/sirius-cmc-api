@@ -1,0 +1,15 @@
+# OFFLINE/STAGING DESIGN ONLY. Do not deploy or rename to wrangler.toml.
+name = "sirius-cmc-staging"
+main = "worker-entry.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = false
+preview_urls = false
+[vars]
+STAGING_ENABLED = "false"
+# No default publisher key or custom routes.
+[[durable_objects.bindings]]
+name = "STAGE_STORE"
+class_name = "StagingDurableObject"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["StagingDurableObject"]

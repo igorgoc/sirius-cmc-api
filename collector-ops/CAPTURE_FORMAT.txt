@@ -1,0 +1,89 @@
+OFFLINE CAPTURE WRAPPER FORMAT v1 (not a request to make live calls)
+
+Place each wrapper directory next to its raw captures. Every file path
+must be relative inside the directory, regular file, no symlinks. Each
+sha256 is the 64-hex SHA-256 of exact raw file bytes. No secrets in URLs
+or files. All examples below are structural, not valid actual evidence.
+
+A. CHRONOLOGICAL BLOCK CHUNK
+manifest.json shape:
+{
+ "schemaVersion": 1,
+ "mode": "OFFLINE_CAPTURE_CHUNK",
+ "network": "testnet2",
+ "startHeight": 9730365,
+ "endHeight": 9730367,
+ "anchorParentHash": "PINNED_HASH_OF_BLOCK_BEFORE_START",
+ "pageSize": 100,
+ "sources": [
+   {"origin":"https://provider-one.example", "entries":[
+      {"path":"/node/info","file":"one/node-info.json","sha256":"64_HEX"}
+   ]},
+   {"origin":"https://provider-two.example", "entries":[
+      {"path":"/node/info","file":"two/node-info.json","sha256":"64_HEX"}
+   ]}
+ ]
+}
+For each source list one unique entry per required request path:
+- /node/info, /chain/height, /block/1, /block/<reported-tip>
+- /mosaic/<each pinned network asset ID>
+- /block/<every height in the chunk>
+- /transactions/confirmed?height=<height>&embedded=true&pageSize=100&pageNumber=1&order=asc
+  (all actual page numbers; explicit empty page required for empty block;
+   use the manifest pageSize instead of 100 if actual captured size differs)
+- /transactions/confirmed/<uppercase root hash> for each full aggregate
+  (outer root including all inner transactions).
+The path matching is exact. Do not claim a path for a different request
+or rewrite the JSON. Source origins can be captured real HTTPS origins:
+the checker only serves local bytes, never performs external requests.
+
+Max 500 consecutive heights per chunk; sequence CLI orders the directories
+as supplied, validates the same source host+node key across chunks, exact
+adjacency and parent hash link, nondecreasing times, duplicate root checks.
+
+B. RECORDED ORDER BOOK BRACKET
+book-manifest.json shape:
+{
+ "schemaVersion":1, "mode":"OFFLINE_BOOK_BRACKET", "network":"testnet2",
+ "sources":[
+  {
+   "origin":"https://provider-one.example",
+   "genesis":{"file":"one/genesis.json","sha256":"64_HEX"},
+   "assets":{
+    "XPX":{"file":"one/xpx.json","sha256":"64_HEX"},
+    "USDT":{"file":"one/usdt.json","sha256":"64_HEX"},
+    "BNB":{"file":"one/bnb.json","sha256":"64_HEX"}
+   },
+   "before":{
+    "atMs": 1800000000000,
+    "header":{"file":"one/before-header.json","sha256":"64_HEX"},
+    "height":{"file":"one/before-height.json","sha256":"64_HEX"},
+    "nodeInfo":{"file":"one/before-node.json","sha256":"64_HEX"}
+   },
+   "books":{
+    "USDT":{
+     "sell":{"atMs":1800000000001,"file":"one/usdt-bids.json","sha256":"64_HEX"},
+     "buy":{"atMs":1800000000002,"file":"one/usdt-asks.json","sha256":"64_HEX"}
+    },
+    "BNB":{
+     "sell":{"atMs":1800000000003,"file":"one/bnb-bids.json","sha256":"64_HEX"},
+     "buy":{"atMs":1800000000004,"file":"one/bnb-asks.json","sha256":"64_HEX"}
+    }
+   },
+   "after":{
+    "atMs":1800000000005,
+    "header":{"file":"one/after-header.json","sha256":"64_HEX"},
+    "height":{"file":"one/after-height.json","sha256":"64_HEX"},
+    "nodeInfo":{"file":"one/after-node.json","sha256":"64_HEX"}
+   }
+  },
+  "SECOND_PROVIDER_WITH_SAME_STRUCTURE"
+ ]
+}
+Replace examples with real captured observations; never invent timestamps.
+Each bracket should be as short as practical, <=30 seconds by default,
+and overlapping across sources. All side timestamps must lie in their
+own bracket. Both node tips must agree and remain unchanged throughout.
+The checker does not attest timestamps or independent operation and
+cannot prove underlying REST index synchronization. If evidence is
+missing, preserve that as unavailable; do not generate plausible data.

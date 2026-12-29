@@ -1,0 +1,11 @@
+{
+  "mode": "OFFLINE_REHEARSAL",
+  "providers": [
+    {"url": "https://a.invalid", "maxPerDay": 20000, "minSpacingMs": 0},
+    {"url": "https://b.invalid", "maxPerDay": 20000, "minSpacingMs": 0}
+  ],
+  "maxCombinedPerDay": 40000,
+  "normalIntervalMs": 300000,
+  "failureBaseMs": 300000,
+  "failureMaxMs": 3600000
+}

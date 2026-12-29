@@ -19,6 +19,10 @@ collector-local-data/
 collector/config.json
 collector/config.local.json
 collector/*.local.json
+collector-ops/policy.json
+collector-ops/policy.local.json
+collector-ops/*.local.json
+rehearsal-*/
 test-run.txt
 reader-results.json
 sqlite-results.txt

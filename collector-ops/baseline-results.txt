@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sirius-cmc-api@0.7.2 verify:offline
+> node --import ./offline-guard.mjs verify-offline.mjs verification-v083
+
+{
+  "resultsDirectory": "verification-v083",
+  "version": "0.7.2",
+  "node": "v24.24.0",
+  "mode": "SYNTHETIC_OFFLINE_ONLY",
+  "tests": {
+    "passed": 121,
+    "failed": 0
+  },
+  "reader": {
+    "passed": 8,
+    "failed": 0
+  },
+  "sqlite": {
+    "blocks": 6,
+    "fills": 4,
+    "roots": 3,
+    "height": 105,
+    "integrity": "ok"
+  },
+  "verdict": "GO_OFFLINE_ONLY",
+  "productionApproved": false
+}
