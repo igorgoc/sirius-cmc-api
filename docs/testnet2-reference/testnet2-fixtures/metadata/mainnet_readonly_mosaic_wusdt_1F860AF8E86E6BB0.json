@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "id": "6B318D7144F6F484F640B7A5"
+  },
+  "mosaic": {
+    "mosaicId": [
+      3899550640,
+      528878328
+    ],
+    "supply": [
+      40000000,
+      0
+    ],
+    "height": [
+      14493809,
+      0
+    ],
+    "owner": "3A18FA6248BFF8EEA19B454FD0690902EFF4CCD5A77291BF9A4D57042CAF789C",
+    "revision": 1,
+    "properties": [
+      {
+        "id": 0,
+        "value": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "value": [
+          6,
+          0
+        ]
+      },
+      {
+        "id": 2,
+        "value": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

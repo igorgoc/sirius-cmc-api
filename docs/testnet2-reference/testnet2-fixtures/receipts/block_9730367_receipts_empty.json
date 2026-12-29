@@ -1,0 +1,31 @@
+{
+  "transactionStatements": [
+    {
+      "height": [
+        9730367,
+        0
+      ],
+      "source": {
+        "primaryId": 0,
+        "secondaryId": 0
+      },
+      "receipts": [
+        {
+          "version": 1,
+          "type": 8515,
+          "account": "E94CF58CEFCB1E9F590B8D190807CA4B6EF51A39847A64CDC6DB344B5AE16A6E",
+          "mosaicId": [
+            3825551831,
+            331334936
+          ],
+          "amount": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "addressResolutionStatements": [],
+  "mosaicResolutionStatements": []
+}

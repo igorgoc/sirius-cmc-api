@@ -1,0 +1,394 @@
+{
+  "data": [
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "365CC549461C0D2259C3A90018DBF50DBCA9CAD0322C726B4C52A6C0B78CA3C2",
+        "merkleComponentHash": "365CC549461C0D2259C3A90018DBF50DBCA9CAD0322C726B4C52A6C0B78CA3C2",
+        "index": 0,
+        "id": "60AFB6BAC38BF728E837C554"
+      },
+      "transaction": {
+        "signature": "C117DC00B78106923C440BB4B0D508244C193CD5845AC1681A1753C813CFF2491E4AE27AF78A29C7E86394472B76D8F40AFE4A17B28FA9EBD865A8830289CC06",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572290,
+        "type": 16718,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "namespaceType": 0,
+        "duration": [
+          0,
+          0
+        ],
+        "namespaceId": [
+          2339353534,
+          2976741373
+        ],
+        "name": "prx"
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "060FB49166D93ED79C80E84061037445258C2DC89C5651C5F5EE38AAF5DC8728",
+        "merkleComponentHash": "060FB49166D93ED79C80E84061037445258C2DC89C5651C5F5EE38AAF5DC8728",
+        "index": 4,
+        "id": "60AFB6BAC38BF728E837C555"
+      },
+      "transaction": {
+        "signature": "B75D1455BA60283201CEE0D77069DE7F4929897F8874FF142EBFBE57EE9F0DB21906DC3C62F9ACD155E4B43D499F636C13900E1144416A8A2A2E3A332C18DE0E",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572290,
+        "type": 16973,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "mosaicId": [
+          2434186742,
+          3220914849
+        ],
+        "direction": 1,
+        "delta": [
+          3405414400,
+          2095475
+        ]
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "F5D6D42CDCF8E12C0C1A8C8792092EB51BB1B0F61BE18AF7320EC733E981ED9A",
+        "merkleComponentHash": "F5D6D42CDCF8E12C0C1A8C8792092EB51BB1B0F61BE18AF7320EC733E981ED9A",
+        "index": 5,
+        "id": "60AFB6BAC38BF728E837C556"
+      },
+      "transaction": {
+        "signature": "56CD66257DBDDF70205EF43D5BC4DBA7FA57211CBCF0B79AFC59643BC42C25409B7F6A7E81F15B3695847985DE1A1CED704950D072DF6D964BDD2B48847ACA04",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572291,
+        "type": 16724,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "recipient": "A83850DF3301785F586F156D71879E870626093580406EBC5A",
+        "mosaics": [
+          {
+            "id": [
+              2434186742,
+              3220914849
+            ],
+            "amount": [
+              2634354032,
+              1508733
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "666552BA38DAE040B0263B27FBF591E7B123C7212243D37002B188669AEA64C6",
+        "merkleComponentHash": "666552BA38DAE040B0263B27FBF591E7B123C7212243D37002B188669AEA64C6",
+        "index": 6,
+        "id": "60AFB6BAC38BF728E837C557"
+      },
+      "transaction": {
+        "signature": "233F5A07B74742F13E265FA343DC6346F70B2CBF8FFA525649A3B8D0A0C07EA56CC02F6F3B886E703513F899A3B28E0FBB8406C33A9440FD37CBABFEE8D73B0E",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572291,
+        "type": 16724,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "recipient": "A830038A66361E8EE7F5950373EFE035D004A09A41687EE74B",
+        "mosaics": [
+          {
+            "id": [
+              2434186742,
+              3220914849
+            ],
+            "amount": [
+              3089825296,
+              583249
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "857CDE346AED460E6E0F5FFEC0BE1C43F7B0C1F4824241B8C9CA07717B877779",
+        "merkleComponentHash": "857CDE346AED460E6E0F5FFEC0BE1C43F7B0C1F4824241B8C9CA07717B877779",
+        "index": 7,
+        "id": "60AFB6BAC38BF728E837C558"
+      },
+      "transaction": {
+        "signature": "D3675467FC515BE05AAA8AA848A5DE90BEDE4D9022F28EE44BEFEA49F8E624F5687916E4D38D37590F1AAA38DCAA63B1FF897BFB287D6E828DCD50009D72620B",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572291,
+        "type": 16724,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "recipient": "A8ACDFFFDED55AB29A0187A282CC5F596CEE8640DD3DAD0A4A",
+        "mosaics": [
+          {
+            "id": [
+              2434186742,
+              3220914849
+            ],
+            "amount": [
+              329033728,
+              582
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "A18A4B374F73652276CBEECE4A3D09CD86D937D0BAA21C1C7EA4A7AEA8D5CB71",
+        "merkleComponentHash": "A18A4B374F73652276CBEECE4A3D09CD86D937D0BAA21C1C7EA4A7AEA8D5CB71",
+        "index": 1,
+        "id": "60AFB6BAC38BF728E837C559"
+      },
+      "transaction": {
+        "signature": "1BF6D7A5481A3D58E5E90B8EF8D690570C0DF1AFA262C0F2532BA162A169AC048FBB47D586172B9D071D511BE4389BAE99D3D5677CD54D365F5DB5B26AB2730E",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572290,
+        "type": 16718,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "namespaceType": 1,
+        "parentId": [
+          2339353534,
+          2976741373
+        ],
+        "namespaceId": [
+          2434186742,
+          3220914849
+        ],
+        "name": "xpx"
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "5B401846A92037E23ACE02F3787DBE123E949B70F0340D9F14AFD00987EBA662",
+        "merkleComponentHash": "5B401846A92037E23ACE02F3787DBE123E949B70F0340D9F14AFD00987EBA662",
+        "index": 2,
+        "id": "60AFB6BAC38BF728E837C55A"
+      },
+      "transaction": {
+        "signature": "5FB6620E13210499CE8B0ED7E4E8D51D59445C88609033CF42A8C937B17DCE2E0F15895D0B63B6ED1D5E2192C721B61699E8B4810C425F1A1E44491CF93DE80E",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572291,
+        "type": 16717,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "mosaicNonce": 0,
+        "mosaicId": [
+          3825551831,
+          331334936
+        ],
+        "properties": [
+          {
+            "id": 0,
+            "value": [
+              2,
+              0
+            ]
+          },
+          {
+            "id": 1,
+            "value": [
+              6,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "15978E50C100FC0C47B3DC7DD4FABFCA07EABD67E29C874759DFA2E0D5EDAC85",
+        "merkleComponentHash": "15978E50C100FC0C47B3DC7DD4FABFCA07EABD67E29C874759DFA2E0D5EDAC85",
+        "index": 3,
+        "id": "60AFB6BAC38BF728E837C55B"
+      },
+      "transaction": {
+        "signature": "C2C6D9F2F431A1525BA51C4ACE6013546EACDD6979455C05562F7383079FC609AD02DA26FB6169001CF530A1EA7E3166606C204EF8D9DFC5968219CB5257880A",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572289,
+        "type": 17230,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "namespaceId": [
+          2434186742,
+          3220914849
+        ],
+        "aliasAction": 0,
+        "mosaicId": [
+          3825551831,
+          331334936
+        ]
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "C66B131CEB53CEAAB9F68D48B5CD11320970BA1E3195B31F7E643027BC86E996",
+        "merkleComponentHash": "C66B131CEB53CEAAB9F68D48B5CD11320970BA1E3195B31F7E643027BC86E996",
+        "index": 8,
+        "id": "60AFB6BAC38BF728E837C55C"
+      },
+      "transaction": {
+        "signature": "73527E4A03F7D456597C862725EC6E70AA26C081B826FDF914212635B58309DC075648EDF17C70E360F66E9F608E06B3403F22204866F079C7D0D678A0579B06",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572291,
+        "type": 16724,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "recipient": "A83EA09FABB61A8141DDB4419534BFB021A0057B1CAB90913A",
+        "mosaics": [
+          {
+            "id": [
+              2434186742,
+              3220914849
+            ],
+            "amount": [
+              329033728,
+              582
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "meta": {
+        "height": [
+          1,
+          0
+        ],
+        "hash": "2F063878F0D9E8A4853B5D8A49E170DA8978382B0F9F996608BA6F302CAEE071",
+        "merkleComponentHash": "2F063878F0D9E8A4853B5D8A49E170DA8978382B0F9F996608BA6F302CAEE071",
+        "index": 9,
+        "id": "60AFB6BAC38BF728E837C55D"
+      },
+      "transaction": {
+        "signature": "D533727DD20D96C990672FED139C2965890703DFD23724BF174A52DB6D49048FFAB456E00AF5D31343CB33E81F4E3ED232BC7FA38358C40B3459BD42638C8C0B",
+        "signer": "81298A6EBA208AAAE1BD3278B30BB047D33CEABA4E13FF144753825C499ADB98",
+        "version": 2818572291,
+        "type": 16724,
+        "maxFee": [
+          0,
+          0
+        ],
+        "deadline": [
+          1,
+          0
+        ],
+        "recipient": "A8C5651362B7B3FF42B2D3751259E354D9DB19BD86B241EB83",
+        "mosaics": [
+          {
+            "id": [
+              2434186742,
+              3220914849
+            ],
+            "amount": [
+              329033728,
+              582
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "pagination": {
+    "totalEntries": 14,
+    "pageNumber": 1,
+    "pageSize": 10,
+    "totalPages": 2
+  }
+}

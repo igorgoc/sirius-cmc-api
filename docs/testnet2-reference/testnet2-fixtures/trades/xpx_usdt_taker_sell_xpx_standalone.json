@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "height": [
+      9730365,
+      0
+    ],
+    "hash": "DA8983337FBA18D9AF62B70F5B16E9BDCA040453719A95A162F4C010E68ECC6E",
+    "merkleComponentHash": "DA8983337FBA18D9AF62B70F5B16E9BDCA040453719A95A162F4C010E68ECC6E",
+    "index": 0,
+    "id": "6B304BBFEB27C51DE3122C00"
+  },
+  "transaction": {
+    "signature": "FA98964EFAB7C2DBE58B89C8945C7DDF5ECB6F5A02557FE11C0C55F6AAC38B85A8863EAE7C8FEEA71F07B4E6D96684092A3F2DE77E3FA2ED687AFB6AF7C5BD0C",
+    "signer": "8247A4BB6D1C0E60E81B64CC636F6F6AD60C22DD32B34D9BB9F17DCAD78E65F2",
+    "version": 2818572290,
+    "type": 16989,
+    "size": 180,
+    "maxFee": [
+      285000,
+      0
+    ],
+    "deadline": [
+      3858153381,
+      78
+    ],
+    "offers": [
+      {
+        "mosaicId": [
+          4158741772,
+          1144041214
+        ],
+        "mosaicAmount": [
+          1610,
+          0
+        ],
+        "cost": [
+          10000000,
+          0
+        ],
+        "type": 0,
+        "owner": "F2BE7B9A21578CD28718548283261427F0C80AE51F9FB6382F9713D66FCC81DE"
+      }
+    ]
+  }
+}

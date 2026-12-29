@@ -1,0 +1,28 @@
+[
+  {
+    "mosaicId": [
+      1950856953,
+      1019335630
+    ],
+    "amount": [
+      3,
+      0
+    ],
+    "initialAmount": [
+      48,
+      0
+    ],
+    "initialCost": [
+      300000000,
+      0
+    ],
+    "deadline": [
+      9775871,
+      0
+    ],
+    "price": 6250000,
+    "residualCost": "18750000",
+    "owner": "B06CE739BB42F7DB0CB3225780AB1657201F7CECE877E6D18558409392C7A884",
+    "type": 1
+  }
+]

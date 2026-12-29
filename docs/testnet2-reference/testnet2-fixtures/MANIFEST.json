@@ -1,0 +1,484 @@
+{
+  "generated_at_utc": "2026-12-29T11:15:00Z",
+  "source_network": "sirius-testnet2",
+  "source_node": "https://api-2.testnet2.xpxsirius.io",
+  "network_type_byte": 168,
+  "generation_hash": "56D112C98F7A7E34D1AEDC4BD01BC06CA2276DD546A93E36690B785E82439CA9",
+  "nemesis_epoch_ms": 1459468800000,
+  "mosaics": {
+    "XPX": {
+      "id": "13BFC518E40549D7",
+      "decimals": 6
+    },
+    "USDT": {
+      "id": "4430AEFEF7E15D0C",
+      "decimals": 6
+    },
+    "BNB": {
+      "id": "3CC1D3CE7447B6F9",
+      "decimals": 6
+    }
+  },
+  "mainnet_production_mosaics_reference": {
+    "network_type_byte": 184,
+    "generation_hash": "10540AD3A1BF46B1A05D8B1CF0252BC9FB2E0B53CFD748262B0CE341CEAFEB6B",
+    "XPX": {
+      "id": "402B2F579FAEBC59",
+      "decimals": 6
+    },
+    "wUSDT": {
+      "id": "1F860AF8E86E6BB0",
+      "decimals": 6
+    },
+    "wBNB": {
+      "id": "29359BDADDA3F2FD",
+      "decimals": 6
+    }
+  },
+  "sanitization_statement": "Public read-only Sirius Testnet 2 blockchain REST responses only. Zero private keys, zero API keys, zero credentials, zero Mainnet transactions.",
+  "fixtures": [
+    {
+      "file": "aggregates/atomic_replace_crossing_sweep_plus_add.json",
+      "endpoint": "GET /transactions/confirmed/E88B91DA4A00B7932A490FD7BA900EA2C3782DB8F195023B931E21D7DD501DAF",
+      "category": "aggregates",
+      "notes": "Atomic Replace + Crossing Sweep + Resting Offer [17245, 16989, 16733] on XPX/BNB \u2014 index only 16989.",
+      "bytes": 4092
+    },
+    {
+      "file": "aggregates/atomic_replace_remove_plus_add.json",
+      "endpoint": "GET /transactions/confirmed/923D707D3593FB08D49EDBAB14963581469278C3BEF8931D95F980899E894899",
+      "category": "aggregates",
+      "notes": "Atomic Replace [17245, 16733] \u2014 zero executed trade volume.",
+      "bytes": 2618
+    },
+    {
+      "file": "aggregates/hybrid_sweep_6makers_plus_resting_add.json",
+      "endpoint": "GET /transactions/confirmed/D6D45A2341403EA303ECBDED7F2B6956D377A1F063D83279B2129ACD717943C9",
+      "category": "aggregates",
+      "notes": "Hybrid limit order [16989 (6 USDT makers), 16733 (resting remainder)] \u2014 index only 16989 as direct XPX/USDT trades.",
+      "bytes": 4990
+    },
+    {
+      "file": "blocks/block_1_genesis.json",
+      "endpoint": "GET /block/1",
+      "category": "node_and_blocks",
+      "notes": "Genesis block carrying canonical meta.generationHash and block.version high byte (168 = 0xA8).",
+      "bytes": 1247
+    },
+    {
+      "file": "blocks/block_9718271_multipage_exchange.json",
+      "endpoint": "GET /block/9718271",
+      "category": "node_and_blocks",
+      "notes": "Block header for multi-page exchange block 9718271 (33 embedded/standalone entries across 4 pages at pageSize=10).",
+      "bytes": 3277
+    },
+    {
+      "file": "blocks/block_9730365_standalone_and_two_hop.json",
+      "endpoint": "GET /block/9730365",
+      "category": "node_and_blocks",
+      "notes": "Block header containing both standalone XPX/USDT trade DA898333... and atomic 2-hop BUY BNB aggregate D42AF25F....",
+      "bytes": 3274
+    },
+    {
+      "file": "blocks/block_9730366_two_hop_trade.json",
+      "endpoint": "GET /block/9730366",
+      "category": "node_and_blocks",
+      "notes": "Block header for atomic 2-hop SELL BNB aggregate 818944E9... (carries immutable block.timestamp relative to Nemesis epoch).",
+      "bytes": 3274
+    },
+    {
+      "file": "blocks/block_9730367_empty.json",
+      "endpoint": "GET /block/9730367",
+      "category": "node_and_blocks",
+      "notes": "Empty Testnet 2 block (meta.numTransactions = 0).",
+      "bytes": 3264
+    },
+    {
+      "file": "blocks/chain_height.json",
+      "endpoint": "GET /chain/height",
+      "category": "node_and_blocks",
+      "notes": "Tip height as [low, high] u64 tuple.",
+      "bytes": 41
+    },
+    {
+      "file": "blocks/node_info.json",
+      "endpoint": "GET /node/info",
+      "category": "node_and_blocks",
+      "notes": "Demonstrates healthy daemon response (publicKey present) and real-world quirk: networkIdentifier is 223 on both Testnet 2 and Mainnet.",
+      "bytes": 205
+    },
+    {
+      "file": "lifecycle/add_offer_bnb_standalone.json",
+      "endpoint": "GET /transactions/confirmed/A2ED9FD59166B50631AF9FD9D4F3E42F70EEBB46AAF2A43A5371289DCE75853B",
+      "category": "lifecycle",
+      "notes": "Standalone AddExchangeOffer (16733) on XPX/BNB.",
+      "bytes": 1027
+    },
+    {
+      "file": "lifecycle/add_offer_usdt_sell_standalone.json",
+      "endpoint": "GET /transactions/confirmed?type[]=16733 (matched entry)",
+      "category": "lifecycle",
+      "notes": "AddExchangeOffer (16733) placing resting XPX/USDT Bid (Catapult SELL_OFFER type=0).",
+      "bytes": 830
+    },
+    {
+      "file": "lifecycle/cancel_offer_bnb_standalone.json",
+      "endpoint": "GET /transactions/confirmed/256FA5FF3FFF1C06CBDA1CEADB6235CDD085DE738AAD9869DD44FD829D4B6F25",
+      "category": "lifecycle",
+      "notes": "Standalone RemoveExchangeOffer (17245) on XPX/BNB.",
+      "bytes": 846
+    },
+    {
+      "file": "lifecycle/cancel_offer_usdt_standalone.json",
+      "endpoint": "GET /transactions/confirmed/63BD7B6C5139587E6D90F53C9C10F08D1E42A4E45944C8FFADE0F36E4165EFF4",
+      "category": "lifecycle",
+      "notes": "Standalone RemoveExchangeOffer (17245) on XPX/USDT; note field name is offerType (not type).",
+      "bytes": 846
+    },
+    {
+      "file": "lifecycle/partial_fill_01_add_usdt_buy_offer.json",
+      "endpoint": "GET /transactions/confirmed?type[]=16733&signerPublicKey=F2BE7B9A... (matched entry)",
+      "category": "lifecycle_partial_fill",
+      "notes": "Initial AddExchangeOffer (16733) placing 6,372,333 USDT / 6,303,000,000 XPX Ask.",
+      "bytes": 827
+    },
+    {
+      "file": "lifecycle/partial_fill_02_fill1_standalone.json",
+      "endpoint": "GET /transactions/confirmed/2F0D03959B9AD4F6598D5FAB5724BE0A8F9A0632EC7740DB81F4B648F4E1C226",
+      "category": "lifecycle_partial_fill",
+      "notes": "Partial fill #1 (-10,110 USDT / -10,000,000 XPX).",
+      "bytes": 1053
+    },
+    {
+      "file": "lifecycle/partial_fill_03_fill2_standalone.json",
+      "endpoint": "GET /transactions/confirmed/EE186666B6878048FA5A9779DC83AE61CBED6C7995F37D776360CFCF6D8A6543",
+      "category": "lifecycle_partial_fill",
+      "notes": "Partial fill #2 (-10,110 USDT / -10,000,000 XPX).",
+      "bytes": 1053
+    },
+    {
+      "file": "lifecycle/partial_fill_04_fill3_inside_2hop_aggregate.json",
+      "endpoint": "GET /transactions/confirmed/D42AF25FF8F22A4F0299F38949B0BD74A1AF414046A8310CB9193CDB8FDEA34A",
+      "category": "lifecycle_partial_fill",
+      "notes": "Partial fill #3 inside 2-hop aggregate (-6,028,968 USDT / -5,963,370,919 XPX), leaving exact 323,145 USDT / 319,629,081 XPX.",
+      "bytes": 3728
+    },
+    {
+      "file": "metadata/mainnet_readonly_block_1_genesis.json",
+      "endpoint": "GET https://arcturus.xpxsirius.io/block/1",
+      "category": "mainnet_readonly_metadata",
+      "notes": "Read-only chain-verified Sirius Mainnet genesis block (/block/1) proving generationHash and network byte 184.",
+      "bytes": 1247
+    },
+    {
+      "file": "metadata/mainnet_readonly_mosaic_wbnb_29359BDADDA3F2FD.json",
+      "endpoint": "GET https://arcturus.xpxsirius.io/mosaic/29359BDADDA3F2FD",
+      "category": "mainnet_readonly_metadata",
+      "notes": "Read-only chain-verified Sirius Mainnet wBNB mosaic metadata deployed at block 14493809 (divisibility=6, supply=100000). Zero Mainnet transactions.",
+      "bytes": 616
+    },
+    {
+      "file": "metadata/mainnet_readonly_mosaic_wusdt_1F860AF8E86E6BB0.json",
+      "endpoint": "GET https://arcturus.xpxsirius.io/mosaic/1F860AF8E86E6BB0",
+      "category": "mainnet_readonly_metadata",
+      "notes": "Read-only chain-verified Sirius Mainnet wUSDT mosaic metadata deployed at block 14493809 (divisibility=6, supply=40000000). Zero Mainnet transactions.",
+      "bytes": 618
+    },
+    {
+      "file": "metadata/mainnet_readonly_mosaic_xpx_402B2F579FAEBC59.json",
+      "endpoint": "GET https://arcturus.xpxsirius.io/mosaic/402B2F579FAEBC59",
+      "category": "mainnet_readonly_metadata",
+      "notes": "Read-only chain-verified Sirius Mainnet XPX mosaic metadata (divisibility=6). Zero Mainnet transactions.",
+      "bytes": 620
+    },
+    {
+      "file": "metadata/mainnet_readonly_node_info.json",
+      "endpoint": "GET https://arcturus.xpxsirius.io/node/info",
+      "category": "mainnet_readonly_metadata",
+      "notes": "Read-only Sirius Mainnet /node/info proving networkIdentifier=223 quirk matches Testnet 2.",
+      "bytes": 205
+    },
+    {
+      "file": "metadata/testnet2_config_at_height_9730365.json",
+      "endpoint": "GET /config/9730365",
+      "category": "network_config",
+      "notes": "On-chain Sirius Testnet 2 chain configuration at height 9730365 (maxRollbackBlocks, blockGenerationTargetTime, exchange maxOfferDuration).",
+      "bytes": 19947
+    },
+    {
+      "file": "metadata/testnet2_mosaic_bnb_3CC1D3CE7447B6F9.json",
+      "endpoint": "GET /mosaic/3CC1D3CE7447B6F9",
+      "category": "asset_metadata",
+      "notes": "Testnet 2 BNB mosaic metadata (properties id=1 divisibility=6).",
+      "bytes": 621
+    },
+    {
+      "file": "metadata/testnet2_mosaic_usdt_4430AEFEF7E15D0C.json",
+      "endpoint": "GET /mosaic/4430AEFEF7E15D0C",
+      "category": "asset_metadata",
+      "notes": "Testnet 2 USDT mosaic metadata (properties id=1 divisibility=6).",
+      "bytes": 623
+    },
+    {
+      "file": "metadata/testnet2_mosaic_xpx_13BFC518E40549D7.json",
+      "endpoint": "GET /mosaic/13BFC518E40549D7",
+      "category": "asset_metadata",
+      "notes": "Testnet 2 native XPX mosaic metadata (properties id=1 divisibility=6).",
+      "bytes": 619
+    },
+    {
+      "file": "metadata/testnet2_network.json",
+      "endpoint": "GET /network",
+      "category": "network_config",
+      "notes": "Testnet 2 /network metadata.",
+      "bytes": 108
+    },
+    {
+      "file": "metadata/testnet2_node_time.json",
+      "endpoint": "GET /node/time",
+      "category": "network_config",
+      "notes": "Testnet 2 /node/time communication timestamps.",
+      "bytes": 155
+    },
+    {
+      "file": "orderbook/account_exchange_maker_partial_fills.json",
+      "endpoint": "GET /account/F2BE7B9A21578CD28718548283261427F0C80AE51F9FB6382F9713D66FCC81DE/exchange",
+      "category": "orderbook",
+      "notes": "Per-account resting offers; note residualCost is [low, high] array here vs string on /exchange/buy/{mosaic}.",
+      "bytes": 1106
+    },
+    {
+      "file": "orderbook/exchange_buy_bnb_asks.json",
+      "endpoint": "GET /exchange/buy/3CC1D3CE7447B6F9",
+      "category": "orderbook",
+      "notes": "Partially filled XPX/BNB ask (amount=3/48, residualCost='18750000').",
+      "bytes": 410
+    },
+    {
+      "file": "orderbook/exchange_buy_usdt_asks.json",
+      "endpoint": "GET /exchange/buy/4430AEFEF7E15D0C",
+      "category": "orderbook",
+      "notes": "Resting XPX/USDT ask (Catapult BUY_OFFER type=1) for maker F2BE7B9A2157... after 3 partial fills; residualCost is a decimal string ('319629081').",
+      "bytes": 432
+    },
+    {
+      "file": "orderbook/exchange_mosaics.json",
+      "endpoint": "GET /exchange/mosaics",
+      "category": "orderbook",
+      "notes": "List of active quote mosaic IDs with open L1 exchange offers.",
+      "bytes": 91
+    },
+    {
+      "file": "orderbook/exchange_sell_bnb_bids_empty.json",
+      "endpoint": "GET /exchange/sell/3CC1D3CE7447B6F9",
+      "category": "orderbook",
+      "notes": "Empty book side response ([]).",
+      "bytes": 3
+    },
+    {
+      "file": "orderbook/exchange_sell_usdt_bids.json",
+      "endpoint": "GET /exchange/sell/4430AEFEF7E15D0C",
+      "category": "orderbook",
+      "notes": "Resting XPX/USDT bids (Catapult SELL_OFFER type=0); includes both untouched and partially filled offers (amount < initialAmount).",
+      "bytes": 3173
+    },
+    {
+      "file": "pagination/block_1_multipage_page1.json",
+      "endpoint": "GET /transactions/confirmed?height=1&pageSize=10&pageNumber=1&order=asc",
+      "category": "pagination",
+      "notes": "Genesis block page 1 of 2 (10 of 14 entries).",
+      "bytes": 10487
+    },
+    {
+      "file": "pagination/block_1_multipage_page2.json",
+      "endpoint": "GET /transactions/confirmed?height=1&pageSize=10&pageNumber=2&order=asc",
+      "category": "pagination",
+      "notes": "Genesis block page 2 of 2 (4 of 14 entries).",
+      "bytes": 9639
+    },
+    {
+      "file": "pagination/block_9718271_embedded_multipage_page1.json",
+      "endpoint": "GET /transactions/confirmed?height=9718271&embedded=true&pageSize=10&pageNumber=1&order=asc",
+      "category": "pagination",
+      "notes": "Complete multi-page exchange block 9718271 \u2014 page 1 of 4 (10/33 entries).",
+      "bytes": 9749
+    },
+    {
+      "file": "pagination/block_9718271_embedded_multipage_page2.json",
+      "endpoint": "GET /transactions/confirmed?height=9718271&embedded=true&pageSize=10&pageNumber=2&order=asc",
+      "category": "pagination",
+      "notes": "Complete multi-page exchange block 9718271 \u2014 page 2 of 4 (10/33 entries).",
+      "bytes": 8638
+    },
+    {
+      "file": "pagination/block_9718271_embedded_multipage_page3.json",
+      "endpoint": "GET /transactions/confirmed?height=9718271&embedded=true&pageSize=10&pageNumber=3&order=asc",
+      "category": "pagination",
+      "notes": "Complete multi-page exchange block 9718271 \u2014 page 3 of 4 (10/33 entries).",
+      "bytes": 9620
+    },
+    {
+      "file": "pagination/block_9718271_embedded_multipage_page4.json",
+      "endpoint": "GET /transactions/confirmed?height=9718271&embedded=true&pageSize=10&pageNumber=4&order=asc",
+      "category": "pagination",
+      "notes": "Complete multi-page exchange block 9718271 \u2014 page 4 of 4 (3/33 entries).",
+      "bytes": 2698
+    },
+    {
+      "file": "pagination/confirmed_16705_aggregates_page1.json",
+      "endpoint": "GET /transactions/confirmed?type[]=16705&fromHeight=9700000&pageSize=5&pageNumber=1&order=desc",
+      "category": "pagination",
+      "notes": "Paginated outer AggregateComplete response page 1.",
+      "bytes": 11387
+    },
+    {
+      "file": "pagination/confirmed_16989_embedded_page1.json",
+      "endpoint": "GET /transactions/confirmed?type[]=16989&embedded=true&fromHeight=9700000&pageSize=10&pageNumber=1&order=desc",
+      "category": "pagination",
+      "notes": "Paginated confirmed ExchangeOffer response page 1 with data[] + pagination metadata.",
+      "bytes": 15510
+    },
+    {
+      "file": "pagination/confirmed_16989_embedded_page2.json",
+      "endpoint": "GET /transactions/confirmed?type[]=16989&embedded=true&fromHeight=9700000&pageSize=10&pageNumber=2&order=desc",
+      "category": "pagination",
+      "notes": "Paginated confirmed ExchangeOffer response page 2.",
+      "bytes": 13255
+    },
+    {
+      "file": "receipts/block_9718271_receipts_multipage_exchange.json",
+      "endpoint": "GET /block/9718271/receipts",
+      "category": "receipts",
+      "notes": "Receipts for multi-page exchange block 9718271 (Harvest_Fee 8515 only).",
+      "bytes": 589
+    },
+    {
+      "file": "receipts/block_9722867_receipts_hybrid_sweep_add.json",
+      "endpoint": "GET /block/9722867/receipts",
+      "category": "receipts",
+      "notes": "Empirical proof: block with 6-maker hybrid sweep + add emits only Harvest_Fee (8515).",
+      "bytes": 588
+    },
+    {
+      "file": "receipts/block_9730361_receipts_atomic_replace.json",
+      "endpoint": "GET /block/9730361/receipts",
+      "category": "receipts",
+      "notes": "Empirical proof: block with atomic replace and cancels emits only Harvest_Fee (8515).",
+      "bytes": 588
+    },
+    {
+      "file": "receipts/block_9730363_receipts_trades_and_cancel.json",
+      "endpoint": "GET /block/9730363/receipts",
+      "category": "receipts",
+      "notes": "Empirical proof: block with XPX/USDT trade, XPX/BNB trade, and cancel emits only Harvest_Fee (8515).",
+      "bytes": 588
+    },
+    {
+      "file": "receipts/block_9730365_receipts_standalone_and_two_hop.json",
+      "endpoint": "GET /block/9730365/receipts",
+      "category": "receipts",
+      "notes": "Empirical proof: block with standalone trade + 2-hop aggregate emits only Harvest_Fee (8515).",
+      "bytes": 588
+    },
+    {
+      "file": "receipts/block_9730366_receipts_two_hop.json",
+      "endpoint": "GET /block/9730366/receipts",
+      "category": "receipts",
+      "notes": "Empirical proof: Exchange V1 emits ONLY Harvest_Fee (type 8515), zero exchange fill receipts.",
+      "bytes": 588
+    },
+    {
+      "file": "receipts/block_9730367_receipts_empty.json",
+      "endpoint": "GET /block/9730367/receipts",
+      "category": "receipts",
+      "notes": "Receipts for empty block 9730367.",
+      "bytes": 583
+    },
+    {
+      "file": "trades/xpx_bnb_multi_maker_4leg_sweep.json",
+      "endpoint": "GET /transactions/confirmed/D27DD852A22099A820552E68ECDE6F7A9B1E12E716A394529F9D63518833EA5F",
+      "category": "trades",
+      "notes": "Single standalone 16989 sweeping 4 distinct XPX/BNB makers in one transaction (height 9718274).",
+      "bytes": 2003
+    },
+    {
+      "file": "trades/xpx_bnb_taker_buy_xpx_standalone.json",
+      "endpoint": "GET /transactions/confirmed/6C1AC01F5B0DB8A05DCA34789C65D72611009143C2DE69F53DE0D6119452EB17",
+      "category": "trades",
+      "expected": {
+        "pair": "XPX/BNB",
+        "taker_side": "BUY",
+        "base_atomic": "97674418",
+        "quote_atomic": "14",
+        "height": 9730363
+      },
+      "bytes": 1050
+    },
+    {
+      "file": "trades/xpx_usdt_taker_buy_xpx_standalone.json",
+      "endpoint": "GET /transactions/confirmed/EE186666B6878048FA5A9779DC83AE61CBED6C7995F37D776360CFCF6D8A6543",
+      "category": "trades",
+      "expected": {
+        "pair": "XPX/USDT",
+        "taker_side": "BUY",
+        "base_atomic": "10000000",
+        "quote_atomic": "10110",
+        "height": 9730363
+      },
+      "bytes": 1053
+    },
+    {
+      "file": "trades/xpx_usdt_taker_sell_xpx_standalone.json",
+      "endpoint": "GET /transactions/confirmed/DA8983337FBA18D9AF62B70F5B16E9BDCA040453719A95A162F4C010E68ECC6E",
+      "category": "trades",
+      "expected": {
+        "pair": "XPX/USDT",
+        "taker_side": "SELL",
+        "base_atomic": "10000000",
+        "quote_atomic": "1610",
+        "height": 9730365
+      },
+      "bytes": 1052
+    },
+    {
+      "file": "two-hop/bnb_usdt_buy_bnb_aggregate_full.json",
+      "endpoint": "GET /transactions/confirmed/D42AF25FF8F22A4F0299F38949B0BD74A1AF414046A8310CB9193CDB8FDEA34A",
+      "category": "two_hop",
+      "expected": {
+        "pair": "BNB/USDT",
+        "taker_side": "BUY",
+        "route": "USDT->XPX->BNB",
+        "base_bnb_atomic": "807",
+        "quote_usdt_atomic": "6028968",
+        "hop1_xpx_atomic": "5963370919",
+        "hop2_xpx_atomic": "5963369964",
+        "height": 9730365
+      },
+      "bytes": 3728
+    },
+    {
+      "file": "two-hop/bnb_usdt_sell_bnb_aggregate_full.json",
+      "endpoint": "GET /transactions/confirmed/818944E983C4EFD5574391CE39E9CCFC97B67408AE32CE98779A850A9B62B425",
+      "category": "two_hop",
+      "expected": {
+        "pair": "BNB/USDT",
+        "taker_side": "SELL",
+        "route": "BNB->XPX->USDT",
+        "base_bnb_atomic": "424",
+        "quote_usdt_atomic": "464255",
+        "hop1_xpx_atomic": "2883575581",
+        "hop2_xpx_atomic": "2883571429",
+        "height": 9730366
+      },
+      "bytes": 4557
+    },
+    {
+      "file": "two-hop/embedded_16989_heights_9730365_9730366.json",
+      "endpoint": "GET /transactions/confirmed?type[]=16989&embedded=true&fromHeight=9730365&toHeight=9730366&pageSize=20&order=asc",
+      "category": "two_hop",
+      "notes": "Exact embedded=true REST response showing standalone tx (meta.hash) alongside both 2-hop inner legs (meta.aggregateHash + meta.uniqueAggregateHash + meta.index).",
+      "bytes": 7644
+    }
+  ],
+  "fixture_count": 58
+}

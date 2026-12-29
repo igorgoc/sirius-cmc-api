@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "height": [
+      9730361,
+      0
+    ],
+    "hash": "923D707D3593FB08D49EDBAB14963581469278C3BEF8931D95F980899E894899",
+    "merkleComponentHash": "923D707D3593FB08D49EDBAB14963581469278C3BEF8931D95F980899E894899",
+    "index": 0,
+    "id": "6B304B83EB27C51DE3122BE9"
+  },
+  "transaction": {
+    "signature": "4F086F59715A455FE5CD6AD9B333E95B52F20D1708AA433541119BC8BC0E9B582A9204B328403CEEF28023516103D09019D31536B54C85015818775ED3799207",
+    "signer": "8247A4BB6D1C0E60E81B64CC636F6F6AD60C22DD32B34D9BB9F17DCAD78E65F2",
+    "version": 2818572291,
+    "type": 16705,
+    "size": 254,
+    "maxFee": [
+      400000,
+      0
+    ],
+    "deadline": [
+      3858094681,
+      78
+    ],
+    "cosignatures": [],
+    "transactions": [
+      {
+        "meta": {
+          "height": [
+            9730361,
+            0
+          ],
+          "aggregateHash": "923D707D3593FB08D49EDBAB14963581469278C3BEF8931D95F980899E894899",
+          "uniqueAggregateHash": "EFEFE335C0BDB032688C052D56BFAFDCBB9E4DDB7F4B1DF4F86C9C9EDB6576B2",
+          "aggregateId": "6B304B83EB27C51DE3122BE9",
+          "index": 0,
+          "id": "6B304B83EB27C51DE3122BEB"
+        },
+        "transaction": {
+          "signer": "8247A4BB6D1C0E60E81B64CC636F6F6AD60C22DD32B34D9BB9F17DCAD78E65F2",
+          "version": 2818572290,
+          "type": 17245,
+          "offers": [
+            {
+              "mosaicId": [
+                4158741772,
+                1144041214
+              ],
+              "offerType": 0
+            }
+          ]
+        }
+      },
+      {
+        "meta": {
+          "height": [
+            9730361,
+            0
+          ],
+          "aggregateHash": "923D707D3593FB08D49EDBAB14963581469278C3BEF8931D95F980899E894899",
+          "uniqueAggregateHash": "827E69D3BBF809F3E4B21F7E70A674566CAE0558711D120D1DDE036F54C93642",
+          "aggregateId": "6B304B83EB27C51DE3122BE9",
+          "index": 1,
+          "id": "6B304B83EB27C51DE3122BED"
+        },
+        "transaction": {
+          "signer": "8247A4BB6D1C0E60E81B64CC636F6F6AD60C22DD32B34D9BB9F17DCAD78E65F2",
+          "version": 2818572292,
+          "type": 16733,
+          "offers": [
+            {
+              "mosaicId": [
+                4158741772,
+                1144041214
+              ],
+              "mosaicAmount": [
+                6300,
+                0
+              ],
+              "cost": [
+                60000000,
+                0
+              ],
+              "type": 0,
+              "duration": [
+                1000,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
